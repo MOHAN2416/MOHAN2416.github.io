@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useRef, useCallback } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { CERTIFICATIONS, SKILL_CATEGORIES, Certification } from "@/lib/data";
@@ -9,6 +9,7 @@ import { GlassCard } from "@/components/ui/GlassCard";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Tag } from "@/components/ui/Tag";
 import { withBasePath } from "@/lib/assetPath";
+import { useDialogFocus } from "@/lib/useDialogFocus";
 
 const CATEGORIES = ["All (8)", "Systems & C/C++", "AI & ML", "Hackathon & Honors", "Software Engineering"];
 
@@ -29,20 +30,14 @@ export default function CredentialsPage() {
   };
 
   const isPdf = (path?: string) => path?.toLowerCase().endsWith(".pdf");
+  const certModalRef = useRef<HTMLDivElement>(null);
+  const closeCertModal = useCallback(() => setSelectedCert(null), []);
 
-  useEffect(() => {
-    if (!selectedCert) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setSelectedCert(null);
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener("keydown", onKeyDown);
-    };
-  }, [selectedCert]);
+  useDialogFocus({
+    isOpen: Boolean(selectedCert),
+    containerRef: certModalRef,
+    onClose: closeCertModal,
+  });
 
   return (
     <div className="w-full max-w-container mx-auto px-5 sm:px-8 py-10 sm:py-16 space-y-12 font-sans">
@@ -189,6 +184,8 @@ export default function CredentialsPage() {
           onClick={() => setSelectedCert(null)}
         >
           <div
+            ref={certModalRef}
+            tabIndex={-1}
             role="dialog"
             aria-modal="true"
             aria-label={selectedCert.title}

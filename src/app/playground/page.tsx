@@ -155,7 +155,13 @@ function PlaygroundContent() {
 
 export default function PlaygroundPage() {
   return (
-    <Suspense fallback={<div className="w-full max-w-container mx-auto px-5 sm:px-8 py-16 text-xs font-mono text-fg-subtle">Loading interactive sandbox...</div>}>
+    <Suspense
+      fallback={
+        <div className="w-full max-w-container mx-auto px-5 sm:px-8 py-10 sm:py-16 min-h-[900px] text-xs font-mono text-fg-subtle">
+          Loading interactive sandbox...
+        </div>
+      }
+    >
       <PlaygroundContent />
     </Suspense>
   );

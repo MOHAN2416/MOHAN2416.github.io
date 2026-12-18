@@ -4,6 +4,7 @@ import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import { Sparkles, X, Send, Bot, User, RefreshCw, ArrowRight } from "lucide-react";
 import { askPortfolioAssistant } from "@/lib/assistantClient";
+import { useDialogFocus } from "@/lib/useDialogFocus";
 
 interface Message {
   role: "assistant" | "user";
@@ -40,21 +41,20 @@ export function AiAssistantDrawer({ isOpen, onClose }: AiAssistantDrawerProps) {
   const [inputQuery, setInputQuery] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
-  const onCloseRef = useRef(onClose);
-  onCloseRef.current = onClose;
+  const drawerRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, isLoading]);
 
-  useEffect(() => {
-    if (!isOpen) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onCloseRef.current();
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [isOpen]);
+  useDialogFocus({
+    isOpen,
+    containerRef: drawerRef,
+    onClose,
+    initialFocusRef: inputRef,
+    lockScroll: false,
+  });
 
   const handleSendMessage = async (queryText?: string) => {
     const q = (queryText || inputQuery).trim();
@@ -100,6 +100,8 @@ export function AiAssistantDrawer({ isOpen, onClose }: AiAssistantDrawerProps) {
 
   return (
     <div
+      ref={drawerRef}
+      tabIndex={-1}
       role="dialog"
       aria-modal="true"
       aria-label="Mohan's AI Assistant"
@@ -226,6 +228,7 @@ export function AiAssistantDrawer({ isOpen, onClose }: AiAssistantDrawerProps) {
           className="flex items-center gap-2"
         >
           <input
+            ref={inputRef}
             type="text"
             value={inputQuery}
             onChange={(e) => setInputQuery(e.target.value)}

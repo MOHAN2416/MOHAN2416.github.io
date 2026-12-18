@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { PROJECTS, CANDIDATE_PROFILE } from "@/lib/data";
 import { withBasePath } from "@/lib/assetPath";
+import { useDialogFocus } from "@/lib/useDialogFocus";
 import {
   Search,
   FileText,
@@ -42,30 +43,19 @@ export function CommandPalette({ isOpen, onClose, onOpenResume }: CommandPalette
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [copiedAction, setCopiedAction] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
-  const onCloseRef = useRef(onClose);
-  onCloseRef.current = onClose;
+  const dialogRef = useRef<HTMLDivElement>(null);
+
+  useDialogFocus({
+    isOpen,
+    containerRef: dialogRef,
+    onClose,
+    initialFocusRef: inputRef,
+  });
 
   useEffect(() => {
     if (!isOpen) return;
-    const prevFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-
-    const timer = setTimeout(() => inputRef.current?.focus(), 50);
     setQuery("");
     setSelectedIndex(0);
-
-    const onWindowKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onCloseRef.current();
-    };
-    window.addEventListener("keydown", onWindowKeyDown);
-
-    return () => {
-      clearTimeout(timer);
-      window.removeEventListener("keydown", onWindowKeyDown);
-      document.body.style.overflow = prevOverflow;
-      prevFocus?.focus();
-    };
   }, [isOpen]);
 
   const allItems: CommandItem[] = [
@@ -247,6 +237,8 @@ export function CommandPalette({ isOpen, onClose, onOpenResume }: CommandPalette
       onClick={onClose}
     >
       <div
+        ref={dialogRef}
+        tabIndex={-1}
         role="dialog"
         aria-modal="true"
         aria-label="Command palette"

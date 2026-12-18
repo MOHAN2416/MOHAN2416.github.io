@@ -46,8 +46,16 @@ export function Hero3DLoader() {
   const [canRender3D, setCanRender3D] = useState(false);
 
   useEffect(() => {
+    let idleId: number | null = null;
+    let timerId: number | null = null;
+
     const update = () => setCanRender3D(evaluate3DGate());
-    update();
+
+    if (typeof window.requestIdleCallback === "function") {
+      idleId = window.requestIdleCallback(update, { timeout: 1200 });
+    } else {
+      timerId = window.setTimeout(update, 300);
+    }
 
     const reducedMq = window.matchMedia("(prefers-reduced-motion: reduce)");
     const pointerMq = window.matchMedia("(pointer: fine)");
@@ -57,6 +65,12 @@ export function Hero3DLoader() {
     pointerMq.addEventListener("change", update);
 
     return () => {
+      if (idleId !== null && typeof window.cancelIdleCallback === "function") {
+        window.cancelIdleCallback(idleId);
+      }
+      if (timerId !== null) {
+        window.clearTimeout(timerId);
+      }
       window.removeEventListener("resize", update);
       reducedMq.removeEventListener("change", update);
       pointerMq.removeEventListener("change", update);

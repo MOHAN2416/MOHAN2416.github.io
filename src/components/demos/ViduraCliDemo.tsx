@@ -149,7 +149,7 @@ tests/test_e2e_lifecycle.py ........................................... [100%]
           <div className="w-2.5 h-2.5 rounded-full bg-amber-400" />
           <div className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
           <span className="ml-2 text-xs text-slate-300 font-sans font-medium flex items-center gap-1.5">
-            <Terminal className="w-3.5 h-3.5 text-accent" />
+            <Terminal className="w-3.5 h-3.5 text-[#A594FF]" />
             vidura-interactive-cli (Python 3.14 &middot; Ollama Gemma 4)
           </span>
         </div>

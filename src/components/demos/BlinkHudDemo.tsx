@@ -140,7 +140,7 @@ export function BlinkHudDemo() {
         <div className="lg:col-span-5 flex flex-col items-center justify-center p-6 rounded-md bg-[#0A0A12] border border-white/10 relative overflow-hidden">
           <div className="relative w-40 h-40 rounded-full border-2 border-dashed border-white/20 flex items-center justify-center">
             {isAuthenticating && (
-              <div className="absolute inset-0 rounded-full border-2 border-accent border-t-transparent animate-spin" />
+              <div className="absolute inset-0 rounded-full border-2 border-[#A594FF] border-t-transparent animate-spin" />
             )}
             <div
               className={`w-28 h-28 rounded-full border ${
@@ -156,7 +156,7 @@ export function BlinkHudDemo() {
                   authOutcome === "success"
                     ? "text-emerald-400 scale-110"
                     : isAuthenticating
-                    ? "text-accent scale-105 animate-pulse"
+                    ? "text-[#A594FF] scale-105 animate-pulse"
                     : isIrActive
                     ? "text-amber-400"
                     : "text-slate-400"
@@ -171,7 +171,7 @@ export function BlinkHudDemo() {
           <div className="mt-4 text-center font-mono text-xs">
             <div className="text-slate-300 font-semibold">$ sudo apt update</div>
             {isAuthenticating ? (
-              <div className="text-accent mt-1 flex items-center justify-center gap-1.5 animate-pulse font-medium">
+              <div className="text-[#A594FF] mt-1 flex items-center justify-center gap-1.5 animate-pulse font-medium">
                 <RefreshCw className="w-3 h-3 animate-spin" />
                 pam_authenticate: probing /run/blink.sock...
               </div>

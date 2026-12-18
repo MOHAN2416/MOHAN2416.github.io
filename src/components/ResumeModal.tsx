@@ -1,9 +1,10 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useRef } from "react";
 import { CANDIDATE_PROFILE, EXPERIENCE_ITEMS, EDUCATION_ITEMS, PROJECTS, SKILL_CATEGORIES } from "@/lib/data";
 import { X, Printer, Copy, Check, FileText, Download } from "lucide-react";
 import { withBasePath } from "@/lib/assetPath";
+import { useDialogFocus } from "@/lib/useDialogFocus";
 
 interface ResumeModalProps {
   isOpen: boolean;
@@ -12,22 +13,13 @@ interface ResumeModalProps {
 
 export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
   const [copied, setCopied] = useState(false);
-  const onCloseRef = useRef(onClose);
-  onCloseRef.current = onClose;
+  const modalRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    if (!isOpen) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onCloseRef.current();
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener("keydown", onKeyDown);
-    };
-  }, [isOpen]);
+  useDialogFocus({
+    isOpen,
+    containerRef: modalRef,
+    onClose,
+  });
 
   if (!isOpen) return null;
 
@@ -83,6 +75,8 @@ ${CANDIDATE_PROFILE.summary}
       onClick={onClose}
     >
       <div
+        ref={modalRef}
+        tabIndex={-1}
         role="dialog"
         aria-modal="true"
         aria-label="Curriculum Vitae"

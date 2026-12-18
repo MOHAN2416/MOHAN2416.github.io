@@ -62,21 +62,23 @@ export function GlobalShell({ children }: { children: React.ReactNode }) {
           onClose={() => setAiAssistantOpen(false)}
         />
 
-        {!aiAssistantOpen && (
-          <button
-            type="button"
-            onClick={() => setAiAssistantOpen(true)}
-            className="glass-blur fixed bottom-5 right-5 z-40 px-4 py-2.5 rounded-full text-fg text-xs font-mono font-medium flex items-center gap-2.5 transition-all hover:scale-[1.03] hover:border-accent/40 active:scale-[0.98] cursor-pointer"
-            title="Ask Mohan's AI Assistant"
-            aria-label="Ask Mohan's AI Assistant"
-          >
-            <span className="w-5 h-5 rounded-full bg-accent/15 text-accent flex items-center justify-center">
-              <Sparkles className="w-3 h-3" aria-hidden="true" />
-            </span>
-            <span className="font-semibold">Ask Mohan&apos;s AI</span>
-            <StatusDot />
-          </button>
-        )}
+        <button
+          type="button"
+          onClick={() => setAiAssistantOpen(true)}
+          aria-hidden={aiAssistantOpen}
+          tabIndex={aiAssistantOpen ? -1 : 0}
+          className={`glass-blur fixed bottom-5 right-5 z-40 px-4 py-2.5 rounded-full text-fg text-xs font-mono font-medium flex items-center gap-2.5 transition-all hover:scale-[1.03] hover:border-accent/40 active:scale-[0.98] cursor-pointer ${
+            aiAssistantOpen ? "opacity-0 pointer-events-none" : ""
+          }`}
+          title="Ask Mohan's AI Assistant"
+          aria-label="Ask Mohan's AI Assistant"
+        >
+          <span className="w-5 h-5 rounded-full bg-accent/15 text-accent flex items-center justify-center">
+            <Sparkles className="w-3 h-3" aria-hidden="true" />
+          </span>
+          <span className="font-semibold">Ask Mohan&apos;s AI</span>
+          <StatusDot />
+        </button>
 
         <ResumeModal
           isOpen={resumeModalOpen}

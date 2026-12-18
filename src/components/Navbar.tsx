@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, useReducedMotion } from "framer-motion";
@@ -27,6 +27,7 @@ export function Navbar({ onOpenResume, onOpenCommandPalette }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const pathname = usePathname();
   const prefersReducedMotion = useReducedMotion();
+  const mobileMenuBtnRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -42,7 +43,10 @@ export function Navbar({ onOpenResume, onOpenCommandPalette }: NavbarProps) {
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMobileMenuOpen(false);
+      if (e.key === "Escape") {
+        setMobileMenuOpen(false);
+        mobileMenuBtnRef.current?.focus();
+      }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => {
@@ -104,6 +108,7 @@ export function Navbar({ onOpenResume, onOpenCommandPalette }: NavbarProps) {
 
         <div className="flex items-center gap-2 shrink-0">
           <button
+            ref={mobileMenuBtnRef}
             type="button"
             onClick={onOpenCommandPalette}
             className="hidden sm:inline-flex items-center gap-2 px-2.5 py-1.5 rounded-sm bg-elevated/70 hover:border-accent/40 text-fg-muted hover:text-fg border border-line/10 text-xs font-mono transition-colors cursor-pointer"
@@ -118,6 +123,7 @@ export function Navbar({ onOpenResume, onOpenCommandPalette }: NavbarProps) {
           </button>
 
           <button
+            ref={mobileMenuBtnRef}
             type="button"
             onClick={onOpenResume}
             className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-elevated/70 hover:border-accent/40 text-fg-muted hover:text-fg text-xs font-mono border border-line/10 transition-colors cursor-pointer"
@@ -148,6 +154,7 @@ export function Navbar({ onOpenResume, onOpenCommandPalette }: NavbarProps) {
           </Link>
 
           <button
+            ref={mobileMenuBtnRef}
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             className="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-elevated/70 text-fg-muted hover:text-fg lg:hidden border border-line/10 cursor-pointer"
