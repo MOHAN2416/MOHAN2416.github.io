@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowRight, GitBranch, Terminal } from "lucide-react";
+import { ArrowRight, GitBranch } from "lucide-react";
 import { PROJECTS, type Project } from "@/lib/data";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Tag } from "@/components/ui/Tag";
@@ -22,14 +22,6 @@ function ProjectActions({ project }: { project: Project }) {
       </Link>
 
       <div className="flex items-center gap-2">
-        <Link
-          href={`/playground?tab=${project.demoType}`}
-          className="inline-flex items-center gap-1.5 text-xs font-mono text-fg-muted hover:text-fg px-3 py-1.5 rounded-sm bg-elevated/80 border border-line/10 hover:border-accent/40 transition-colors"
-        >
-          <Terminal className="w-3.5 h-3.5 text-accent" aria-hidden="true" />
-          <span>Live Demo</span>
-        </Link>
-
         <a
           href={project.githubUrl}
           target="_blank"
@@ -57,7 +49,7 @@ export function FeaturedWork() {
         description="Real-world software built with clean architecture, tested reliability, and measured performance."
         actions={
           <Button href="/projects" variant="ghost" size="sm">
-            <span>View All 6 Projects</span>
+            <span>View All {PROJECTS.length} Projects</span>
             <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
           </Button>
         }

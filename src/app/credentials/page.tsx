@@ -3,7 +3,7 @@
 import React, { useState, useRef, useCallback } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { CERTIFICATIONS, SKILL_CATEGORIES, Certification } from "@/lib/data";
+import { CERTIFICATIONS, VIRTUAL_EXPERIENCE_CERTIFICATIONS, SKILL_CATEGORIES, Certification } from "@/lib/data";
 import { Award, ShieldCheck, X, CheckCircle2, ArrowRight, ExternalLink, Download, Copy, Check, Eye } from "lucide-react";
 import { GlassCard } from "@/components/ui/GlassCard";
 import { PageHeader } from "@/components/ui/PageHeader";
@@ -11,15 +11,81 @@ import { Tag } from "@/components/ui/Tag";
 import { withBasePath } from "@/lib/assetPath";
 import { useDialogFocus } from "@/lib/useDialogFocus";
 
-const CATEGORIES = ["All (8)", "Systems & C/C++", "AI & ML", "Hackathon & Honors", "Software Engineering"];
+const ALL_LABEL = `All (${CERTIFICATIONS.length})`;
+const CATEGORIES = [ALL_LABEL, "AI & ML", "Hackathon & Honors", "Software Engineering"];
+
+function CertificationCard({
+  cert,
+  index,
+  onSelect,
+}: {
+  cert: Certification;
+  index: number;
+  onSelect: (cert: Certification) => void;
+}) {
+  return (
+    <GlassCard index={index} onClick={() => onSelect(cert)} className="cursor-pointer group">
+      <div className="p-6 sm:p-7 space-y-4 flex flex-col justify-between h-full">
+        <div className="space-y-3">
+          <div className="flex items-center justify-between gap-2 text-xs">
+            <Tag variant="success" className="whitespace-nowrap shrink-0">
+              <ShieldCheck className="w-3 h-3 text-success" aria-hidden="true" />
+              <span>Verified Credential</span>
+            </Tag>
+            <span className="font-mono text-fg-subtle text-right">{cert.date}</span>
+          </div>
+
+          <div className="pt-1">
+            <h3 className="text-base font-bold font-display text-fg group-hover:text-accent transition-colors leading-snug">
+              {cert.title}
+            </h3>
+            <div className="text-xs font-mono text-fg-subtle mt-1">{cert.issuer}</div>
+            <p className="text-xs text-fg-muted mt-2 line-clamp-2 leading-relaxed font-sans">
+              {cert.highlight}
+            </p>
+          </div>
+        </div>
+
+        <div className="pt-3 border-t border-line/10 space-y-3">
+          {cert.credentialId && (
+            <div className="text-[11px] font-mono text-fg-subtle truncate flex items-center justify-between">
+              <span>
+                ID: <strong className="text-fg font-semibold">{cert.credentialId}</strong>
+              </span>
+            </div>
+          )}
+
+          <div className="flex flex-wrap gap-1">
+            {cert.skills.slice(0, 3).map((skill) => (
+              <Tag key={skill} className="text-[10px]">
+                {skill}
+              </Tag>
+            ))}
+          </div>
+
+          <div className="pt-2 flex items-center justify-between border-t border-line/10 text-xs font-medium text-accent">
+            <span className="inline-flex items-center gap-1.5 font-semibold group-hover:underline">
+              <Eye className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Preview Certificate</span>
+            </span>
+            <ArrowRight
+              className="w-3.5 h-3.5 text-fg-subtle group-hover:text-accent transition-colors"
+              aria-hidden="true"
+            />
+          </div>
+        </div>
+      </div>
+    </GlassCard>
+  );
+}
 
 export default function CredentialsPage() {
-  const [activeCategory, setActiveCategory] = useState("All (8)");
+  const [activeCategory, setActiveCategory] = useState(ALL_LABEL);
   const [selectedCert, setSelectedCert] = useState<Certification | null>(null);
   const [copiedId, setCopiedId] = useState(false);
 
   const filteredCerts = CERTIFICATIONS.filter((cert) => {
-    if (activeCategory === "All (8)") return true;
+    if (activeCategory === ALL_LABEL) return true;
     return cert.category === activeCategory;
   });
 
@@ -82,7 +148,30 @@ export default function CredentialsPage() {
         </div>
       </section>
 
-      {/* 2. Verified Certifications Grid */}
+      {/* 2. Virtual Experience Certifications */}
+      <section className="space-y-6">
+        <div className="space-y-1 border-b border-line/10 pb-3">
+          <h2 className="font-display text-xl sm:text-2xl font-semibold text-fg">
+            Virtual Experience
+          </h2>
+          <p className="text-xs sm:text-sm text-fg-muted font-sans">
+            Industry job simulations completed via Forage across BCG X and Tata—click any card to preview the certificate PDF.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+          {VIRTUAL_EXPERIENCE_CERTIFICATIONS.map((cert, idx) => (
+            <CertificationCard
+              key={cert.id}
+              cert={cert}
+              index={idx}
+              onSelect={setSelectedCert}
+            />
+          ))}
+        </div>
+      </section>
+
+      {/* 3. Verified Certifications Grid */}
       <section className="space-y-6">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-line/10 pb-5">
           <div className="space-y-1">
@@ -90,7 +179,7 @@ export default function CredentialsPage() {
               Certifications &amp; Coursework
             </h2>
             <p className="text-xs sm:text-sm text-fg-muted font-sans">
-              Click any certificate card or &quot;Preview Document&quot; to inspect authentic issuance documents and validated credentials.
+              Click any certificate card or &quot;Preview Certificate&quot; to inspect authentic issuance documents and validated credentials.
             </p>
           </div>
 
@@ -123,56 +212,12 @@ export default function CredentialsPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
           {filteredCerts.map((cert, idx) => (
-            <GlassCard
+            <CertificationCard
               key={cert.id}
+              cert={cert}
               index={idx}
-              onClick={() => setSelectedCert(cert)}
-              className="cursor-pointer group"
-            >
-              <div className="p-6 sm:p-7 space-y-4 flex flex-col justify-between h-full">
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between gap-2 text-xs">
-                    <Tag variant="success" className="whitespace-nowrap shrink-0">
-                      <ShieldCheck className="w-3 h-3 text-success" aria-hidden="true" />
-                      <span>Verified Credential</span>
-                    </Tag>
-                    <span className="font-mono text-fg-subtle text-right">{cert.date}</span>
-                  </div>
-
-                  <div className="pt-1">
-                    <h3 className="text-base font-bold font-display text-fg group-hover:text-accent transition-colors leading-snug">
-                      {cert.title}
-                    </h3>
-                    <div className="text-xs font-mono text-fg-subtle mt-1">{cert.issuer}</div>
-                    <p className="text-xs text-fg-muted mt-2 line-clamp-2 leading-relaxed font-sans">
-                      {cert.highlight}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="pt-3 border-t border-line/10 space-y-3">
-                  {cert.credentialId && (
-                    <div className="text-[11px] font-mono text-fg-subtle truncate flex items-center justify-between">
-                      <span>ID: <strong className="text-fg font-semibold">{cert.credentialId}</strong></span>
-                    </div>
-                  )}
-
-                  <div className="flex flex-wrap gap-1">
-                    {cert.skills.slice(0, 3).map((skill) => (
-                      <Tag key={skill} className="text-[10px]">{skill}</Tag>
-                    ))}
-                  </div>
-
-                  <div className="pt-2 flex items-center justify-between border-t border-line/10 text-xs font-medium text-accent">
-                    <span className="inline-flex items-center gap-1.5 font-semibold group-hover:underline">
-                      <Eye className="w-3.5 h-3.5" aria-hidden="true" />
-                      <span>Preview Certificate</span>
-                    </span>
-                    <ArrowRight className="w-3.5 h-3.5 text-fg-subtle group-hover:text-accent transition-colors" aria-hidden="true" />
-                  </div>
-                </div>
-              </div>
-            </GlassCard>
+              onSelect={setSelectedCert}
+            />
           ))}
         </div>
       </section>

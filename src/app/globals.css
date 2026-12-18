@@ -30,7 +30,7 @@
     0 8px 20px -12px rgb(0 0 0 / 0.5);
   --glass-blur: 20px;
   --noise-opacity: 0.025;
-  --grid-line: rgba(255, 255, 255, 0.04);
+  --grid-line: rgba(255, 255, 255, 0.055);
   --spot-color: rgba(165, 148, 255, 0.14);
   --spot-opacity: 1;
   --scroll-thumb: rgba(164, 164, 190, 0.25);
@@ -64,7 +64,7 @@
     0 6px 16px -10px rgb(15 15 35 / 0.08);
   --glass-blur: 20px;
   --noise-opacity: 0.02;
-  --grid-line: rgba(15, 15, 35, 0.045);
+  --grid-line: rgba(15, 15, 35, 0.055);
   --spot-color: rgba(81, 64, 214, 0.09);
   --spot-opacity: 1;
   --scroll-thumb: rgba(74, 74, 98, 0.25);
@@ -257,15 +257,204 @@
     background: radial-gradient(circle, rgba(124, 58, 237, 0.11) 0%, rgba(124, 58, 237, 0) 68%);
   }
 
-  .aurora-grid {
+  .aurora-scroll-depth {
     position: absolute;
     inset: 0;
+    pointer-events: none;
+    transform: translate3d(0, var(--scroll-aurora-y, 0px), 0);
+    will-change: transform;
+  }
+
+  .aurora-grid-mask {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+
+  .aurora-grid-zoom {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    transform-origin: var(--grid-mx, 50%) var(--grid-my, 50%);
+    transform: scale(var(--grid-zoom, 1));
+    will-change: transform;
+  }
+
+  .aurora-grid-parallax {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    transform: translate3d(0, var(--scroll-grid-y, 0px), 0);
+    will-change: transform;
+  }
+
+  .aurora-grid {
+    position: absolute;
+    inset: -112px;
     background-size: 56px 56px;
     background-image:
       linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
       linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-    mask-image: radial-gradient(ellipse 80% 65% at 50% 15%, black 20%, transparent 100%);
-    -webkit-mask-image: radial-gradient(ellipse 80% 65% at 50% 15%, black 20%, transparent 100%);
+    will-change: transform;
+  }
+
+  .aurora-grid-hover {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: var(--grid-hover, 0);
+    transition: opacity 320ms ease;
+    mask-image: radial-gradient(
+      closest-side,
+      black 0%,
+      rgba(0, 0, 0, 0.65) 45%,
+      transparent 100%
+    );
+    -webkit-mask-image: radial-gradient(
+      closest-side,
+      black 0%,
+      rgba(0, 0, 0, 0.65) 45%,
+      transparent 100%
+    );
+    mask-size: 460px 460px;
+    -webkit-mask-size: 460px 460px;
+    mask-repeat: no-repeat;
+    -webkit-mask-repeat: no-repeat;
+    mask-position: calc(var(--grid-mx, -999px) - 230px) calc(var(--grid-my, -999px) - 230px);
+    -webkit-mask-position: calc(var(--grid-mx, -999px) - 230px) calc(var(--grid-my, -999px) - 230px);
+  }
+
+  .aurora-grid-scroll {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: var(--scroll-energy, 0);
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgba(0, 0, 0, 0.35) 35%,
+      black 50%,
+      rgba(0, 0, 0, 0.35) 65%,
+      transparent 100%
+    );
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgba(0, 0, 0, 0.35) 35%,
+      black 50%,
+      rgba(0, 0, 0, 0.35) 65%,
+      transparent 100%
+    );
+    mask-size: 100% 42vh;
+    -webkit-mask-size: 100% 42vh;
+    mask-repeat: no-repeat;
+    -webkit-mask-repeat: no-repeat;
+    mask-position: 0 calc(var(--scroll-progress, 0) * 100vh - 21vh);
+    -webkit-mask-position: 0 calc(var(--scroll-progress, 0) * 100vh - 21vh);
+  }
+
+  .aurora-grid-scroll-halo {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 36vh;
+    pointer-events: none;
+    opacity: var(--scroll-energy, 0);
+    transform: translate3d(0, calc(var(--scroll-progress, 0) * 100vh - 18vh), 0);
+    will-change: transform, opacity;
+    background: linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgb(var(--cyan) / 0.08) 38%,
+      rgb(var(--accent) / 0.12) 50%,
+      rgb(var(--cyan) / 0.08) 62%,
+      transparent 100%
+    );
+  }
+
+  [data-theme="light"] .aurora-grid-scroll-halo {
+    background: linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgb(var(--cyan) / 0.05) 38%,
+      rgb(var(--accent) / 0.08) 50%,
+      rgb(var(--cyan) / 0.05) 62%,
+      transparent 100%
+    );
+  }
+
+  .aurora-grid-glow {
+    background-image:
+      linear-gradient(to right, rgb(var(--accent) / 0.34) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(var(--cyan) / 0.28) 1px, transparent 1px),
+      radial-gradient(circle 2px at center, rgb(var(--accent) / 0.85) 0%, transparent 100%);
+    background-position: 0 0, 0 0, 28.5px 28.5px;
+  }
+
+  [data-theme="light"] .aurora-grid-glow {
+    background-image:
+      linear-gradient(to right, rgb(var(--accent) / 0.28) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(var(--cyan) / 0.24) 1px, transparent 1px),
+      radial-gradient(circle 2px at center, rgb(var(--accent) / 0.72) 0%, transparent 100%);
+    background-position: 0 0, 0 0, 28.5px 28.5px;
+  }
+
+  .aurora-grid-halo {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 440px;
+    height: 440px;
+    border-radius: 9999px;
+    pointer-events: none;
+    opacity: var(--grid-hover, 0);
+    transition: opacity 360ms ease;
+    transform: translate3d(
+      calc(var(--grid-mx, -999px) - 220px),
+      calc(var(--grid-my, -999px) - 220px),
+      0
+    );
+    will-change: transform, opacity;
+    background: radial-gradient(
+      circle,
+      rgb(var(--accent) / 0.14) 0%,
+      rgb(var(--cyan) / 0.08) 42%,
+      transparent 72%
+    );
+  }
+
+  [data-theme="light"] .aurora-grid-halo {
+    background: radial-gradient(
+      circle,
+      rgb(var(--accent) / 0.1) 0%,
+      rgb(var(--cyan) / 0.06) 42%,
+      transparent 72%
+    );
+  }
+
+  .aurora-grid-beam-x {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      transparent 43%,
+      rgb(var(--accent) / 0.1) 50%,
+      transparent 57%
+    );
+    will-change: transform, opacity;
+  }
+
+  .aurora-grid-beam-y {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      transparent 43%,
+      rgb(var(--cyan) / 0.09) 50%,
+      transparent 57%
+    );
+    will-change: transform, opacity;
   }
 }
 
@@ -282,8 +471,25 @@
     transition-duration: 0.01ms !important;
   }
 
-  .aurora-blob {
+  .aurora-blob,
+  .aurora-scroll-depth,
+  .aurora-grid-zoom,
+  .aurora-grid-parallax,
+  .aurora-grid,
+  .aurora-grid-beam-x,
+  .aurora-grid-beam-y {
     animation: none !important;
+    transform: none !important;
+  }
+
+  .aurora-grid-beam-x,
+  .aurora-grid-beam-y,
+  .aurora-grid-hover,
+  .aurora-grid-halo,
+  .aurora-grid-scroll,
+  .aurora-grid-scroll-halo {
+    opacity: 0 !important;
+    display: none !important;
   }
 
   .animate-marquee {

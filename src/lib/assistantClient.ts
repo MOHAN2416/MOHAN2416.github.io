@@ -32,7 +32,7 @@ const KNOWLEDGE_BASE: KnowledgeMatch[] = [
 * **Automated Safety Checks:** Once approved, it verifies every file and automatically runs all 456 project tests in under 7 seconds to guarantee nothing broke.
 * **Project Scale:** Built with **22,423 lines of code** across 98 Python files.
 
-Try it out in the **Live Demos** on \`/playground\`!`,
+Explore the full architecture and benchmarks in the [VIDURA Case Study](/projects/vidura).`,
       relevantProjects: ["vidura"],
       suggestedQuestions: [
         "How does BLINK's Linux face login work?",
@@ -153,20 +153,59 @@ Try it out in the **Live Demos** on \`/playground\`!`,
     }),
   },
   {
+    patterns: [/\b(trace|trace-lm|anomaly|frozen|gpt-2|roc-auc|hidden-state)\b/i],
+    category: "TRACE-LM Research",
+    generateAnswer: () => ({
+      answer: `### TRACE-LM — Hidden-State Anomaly Detection in Frozen LLMs
+
+**TRACE-LM** investigates whether internal hidden-state trajectories from frozen language models can expose anomalous text generation without modifying model weights:
+
+* **Zero Weight Modifications:** Inspects hidden-state trajectories from frozen **GPT-2-medium** forward passes using PyTorch.
+* **92-Feature Extraction:** Extracts 92 numerical trajectory features summarizing internal hidden-state behavior per response.
+* **Measured Performance:** Trains a scikit-learn logistic-regression detector evaluated via out-of-fold validation, achieving **0.769 ROC-AUC** across **95 responses**.
+
+Explore the [TRACE-LM Case Study](/projects/trace-lm).`,
+      relevantProjects: ["trace-lm"],
+      suggestedQuestions: [
+        "Tell me about Mohan's AI internship at LiveAI.",
+        "What virtual experience programs has Mohan completed?",
+        "What is Mohan's educational background?",
+      ],
+    }),
+  },
+  {
     patterns: [/\b(liveai|internship|lora|peft|fine-tuning|mistral|llama|sft|gpu)\b/i],
     category: "LiveAI Internship",
     generateAnswer: () => ({
-      answer: `### AI Research & Engineering Internship @ LiveAI (Feb 2025 – Apr 2025)
+      answer: `### Artificial Intelligence Intern @ LiveAI (Feb 2025 – Apr 2025)
 
-During his internship at **LiveAI**, Mohan trained and fine-tuned open-source AI language models:
+During his remote internship at **LiveAI**, Mohan worked on open-source LLM fine-tuning:
 
-* **Efficient Model Fine-Tuning:** Fine-tuned **Llama 3** and **Mistral** models on specialized datasets using techniques that cut GPU memory usage by over 60%.
-* **Automated Data Pipelines:** Built automated workflows on GPUs to clean, format, and tokenize datasets for AI training.
-* **Quality & Accuracy Checks:** Monitored training progress to ensure the models followed instructions accurately and produced clean, structured outputs.`,
+* **LLM Fine-Tuning:** Ran fine-tuning experiments on **Llama** and **Mistral** using Hugging Face (\`transformers\`, \`datasets\`, \`trl\`).
+* **PEFT & LoRA:** Applied PEFT and LoRA adapters to fit fine-tuning cleanly within limited GPU memory.
+* **Training & Evaluation:** Built dataset formatting and supervised fine-tuning (SFT) evaluation pipelines on Google Colab to monitor convergence.
+
+He also completed Virtual Experience simulations with **BCG X Data Science**, **BCG GenAI**, and **Tata GenAI Powered Data Analytics**.`,
       suggestedQuestions: [
-        "What is Mohan's background and college education?",
+        "What virtual experience programs has Mohan completed?",
+        "What is Mohan's educational background?",
         "Tell me about Mohan's national hackathon win.",
-        "How can I contact Mohan?",
+      ],
+    }),
+  },
+  {
+    patterns: [/\b(virtual|bcg|tata|churn|10-k|10-q|delinquency|forage)\b/i],
+    category: "Virtual Experience",
+    generateAnswer: () => ({
+      answer: `### Virtual Experience Programs
+
+* **BCG X Data Science:** Analyzed customer churn with Python, Pandas, and NumPy; trained a Random Forest model achieving **50% recall** and applied EDA, feature engineering, and business framing.
+* **BCG GenAI:** Analyzed 10-K and 10-Q financial filings and built a GenAI financial chatbot to turn extracted metrics into accessible user-facing insights.
+* **Tata GenAI Powered Data Analytics:** Performed customer risk profiling and delinquency prediction to create responsible AI-driven collections recommendations.`,
+      suggestedQuestions: [
+        "Tell me about TRACE-LM.",
+        "What is Mohan's educational background?",
+        "What technical skills does Mohan use?",
       ],
     }),
   },
@@ -176,12 +215,12 @@ During his internship at **LiveAI**, Mohan trained and fine-tuned open-source AI
     generateAnswer: () => ({
       answer: `### Educational Background
 
-* **Amrita Vishwa Vidyapeetham, Chennai, India**
-  * **Degree:** B.Tech in Computer Science and Engineering (2nd Year, 2024–2028)
-  * **Grade:** CGPA: **7.02 / 10.0**
-  * **Key Subjects:** Machine Learning, Deep Learning, Natural Language Processing, Operating Systems, Computer Networks, Databases (DBMS), Data Structures & Algorithms, Object-Oriented Programming, Cloud Computing, and Robotics.
+* **Amrita Vishwa Vidyapeetham, Chennai** (2024–2028)
+  * **Degree:** B.Tech in Computer Science and Engineering (AI & ML)
+  * **Grade:** CGPA: **7.04 / 10.0**
+  * **Relevant Coursework:** Computer Vision, Big Data, Speech Processing, Machine Learning, Deep Learning, Natural Language Processing, Operating Systems, Computer Networks, DBMS, Cloud Computing, Object-Oriented Programming, and Data Structures & Algorithms.
 * **Sri Chaitanya Junior College, Hyderabad, India**
-  * **High School (Math, Physics, Chemistry, 2023–2024):** **88.7%**`,
+  * **Class XII (Senior Secondary, 2023–2024):** Aggregate Score: **88.7%**`,
       suggestedQuestions: [
         "Tell me about the 1st place national hackathon win.",
         "What certificates has Mohan earned?",

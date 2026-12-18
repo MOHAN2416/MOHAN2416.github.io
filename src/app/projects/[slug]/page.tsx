@@ -2,7 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PROJECTS } from "@/lib/data";
-import { ArrowLeft, ArrowRight, GitBranch, ExternalLink, Terminal, CheckCircle2, FileCode, AlertTriangle } from "lucide-react";
+import { ArrowLeft, ArrowRight, GitBranch, ExternalLink, CheckCircle2, FileCode, AlertTriangle } from "lucide-react";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Tag } from "@/components/ui/Tag";
 import { Button } from "@/components/ui/Button";
@@ -77,11 +77,6 @@ export default async function ProjectCaseStudyPage({
             <GitBranch className="w-4 h-4" aria-hidden="true" />
             <span>GitHub Repository</span>
             <ExternalLink className="w-3.5 h-3.5 opacity-80" aria-hidden="true" />
-          </Button>
-
-          <Button href={`/playground?tab=${project.demoType}`} variant="glass" size="md">
-            <Terminal className="w-4 h-4 text-accent" aria-hidden="true" />
-            <span>Try Live Demo</span>
           </Button>
         </div>
 

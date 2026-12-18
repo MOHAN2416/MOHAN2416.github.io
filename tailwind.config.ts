@@ -85,7 +85,7 @@ export default {
         label: ["0.75rem", { lineHeight: "1rem", letterSpacing: "0.12em" }],
       },
       maxWidth: {
-        container: "1200px",
+        container: "1440px",
       },
       borderRadius: {
         sm: "10px",
@@ -132,6 +132,22 @@ export default {
           "0%, 100%": { transform: "translate3d(0, 0, 0) rotate(0deg)" },
           "50%": { transform: "translate3d(0, -14px, 0) rotate(2deg)" },
         },
+        "grid-drift": {
+          "0%": { transform: "translate3d(0, 0, 0)" },
+          "100%": { transform: "translate3d(56px, 56px, 0)" },
+        },
+        "grid-beam-x": {
+          "0%": { transform: "translate3d(-60%, 0, 0)", opacity: "0" },
+          "18%": { opacity: "1" },
+          "82%": { opacity: "1" },
+          "100%": { transform: "translate3d(60%, 0, 0)", opacity: "0" },
+        },
+        "grid-beam-y": {
+          "0%": { transform: "translate3d(0, -60%, 0)", opacity: "0" },
+          "18%": { opacity: "1" },
+          "82%": { opacity: "1" },
+          "100%": { transform: "translate3d(0, 60%, 0)", opacity: "0" },
+        },
       },
       animation: {
         "aurora-a": "aurora-a 26s ease-in-out infinite",
@@ -141,6 +157,9 @@ export default {
         shimmer: "shimmer 6s ease-in-out infinite",
         "pulse-dot": "pulse-dot 2.2s ease-out infinite",
         "float-slow": "float-slow 7s ease-in-out infinite",
+        "grid-drift": "grid-drift 22s linear infinite",
+        "grid-beam-x": "grid-beam-x 14s ease-in-out infinite",
+        "grid-beam-y": "grid-beam-y 18s ease-in-out infinite",
       },
     },
   },

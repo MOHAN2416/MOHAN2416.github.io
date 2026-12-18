@@ -69,12 +69,20 @@ export interface Certification {
   title: string;
   issuer: string;
   date: string;
-  category: "AI & ML" | "Systems & C/C++" | "Hackathon & Honors" | "Software Engineering";
+  category: "AI & ML" | "Hackathon & Honors" | "Software Engineering" | "Virtual Experience";
   credentialId?: string;
   verificationUrl?: string;
   filePath?: string;
   skills: string[];
   highlight: string;
+}
+
+export interface VirtualExperienceItem {
+  title: string;
+  organization: string;
+  type: string;
+  points: string[];
+  techStack: string[];
 }
 
 export interface ExperienceItem {
@@ -107,10 +115,10 @@ export const CANDIDATE_PROFILE = {
   email: "mohana21062007@gmail.com",
   phone: "+91 7671074608",
   github: "https://github.com/MOHAN2416",
-  linkedin: "https://linkedin.com/in/mohan-surendra",
+  linkedin: "https://www.linkedin.com/in/mohan-surendra",
   availabilityStatus: "Open to 2026 / 2027 Software and AI Engineering Internships & Roles",
   summary:
-    "Software and AI developer focused on building practical, reliable applications. Experience ranges from offline AI coding helpers and Linux biometric security to full-stack web platforms with verified automated testing and measured performance.",
+    "Dedicated Computer Science student focused on building practical and efficient technical solutions. Skilled at working across both team-based and independent environments, supported by a strong foundation in core computing principles and technologies. Passionate about creating innovative, reliable, and impactful technological solutions.",
 };
 
 export const CORE_METRICS = [
@@ -700,78 +708,110 @@ export const PROJECTS: Project[] = [
       ],
     },
   },
+  {
+    id: "trace-lm",
+    slug: "trace-lm",
+    title: "TRACE-LM",
+    tagline: "Hidden-State Anomaly Detection in Frozen LLMs",
+    category: "AI Agents & LLMs",
+    badge: "Research & ML",
+    githubUrl: "https://github.com/MOHAN2416/TRACE_LM",
+    isFlagship: false,
+    testsCount: "95 Responses",
+    passRate: "Out-of-Fold Validation",
+    latencyHeadline: "0.769 ROC-AUC",
+    techStack: ["PyTorch", "GPT-2", "scikit-learn", "Python"],
+    summary:
+      "Investigates whether hidden-state trajectories from frozen LLMs can reveal anomalous text generation without modifying model weights—extracting 92 features from GPT-2-medium hidden states for logistic-regression anomaly detection.",
+    cardMetrics: [
+      { label: "DETECTION ROC-AUC", value: "0.769 ROC-AUC", sub: "Out-of-fold validation" },
+      { label: "HIDDEN FEATURES", value: "92 Features", sub: "GPT-2-medium states" },
+      { label: "EVALUATED SET", value: "95 Responses", sub: "Frozen weights intact" },
+    ],
+    architectureHighlights: [
+      "Probes hidden-state trajectories directly from frozen LLMs without modifying underlying model weights.",
+      "Extracts 92 trajectory features across GPT-2-medium internal hidden states.",
+      "Trains a lightweight logistic-regression classifier on extracted hidden-state features for anomaly detection.",
+      "Validated strictly using out-of-fold cross-validation across 95 responses, reaching 0.769 ROC-AUC.",
+    ],
+    benchmarks: [
+      { metric: "Detection Performance", value: "0.769 ROC-AUC", context: "Out-of-fold validation across 95 responses" },
+      { metric: "Feature Vector Size", value: "92 Features", context: "Extracted from GPT-2-medium hidden states" },
+      { metric: "Base Model State", value: "Frozen Weights", context: "Zero fine-tuning or weight modifications required" },
+    ],
+    demoType: "nanocoder-lab",
+    caseStudy: {
+      problemStatement:
+        "Detecting anomalous or unreliable text generation in deployed language models often relies on costly fine-tuning, external judges, or black-box output heuristics. TRACE-LM investigates whether internal hidden-state trajectories of frozen LLMs already encode signals that expose anomalous generation cleanly and without modifying model weights.",
+      architectureDiagramText: `+---------------------------------------------------------------------------------+
+|                         FROZEN GPT-2-MEDIUM FORWARD PASS                        |
+|   - Runs inference on input prompts with zero model weight modifications        |
+|   - Records layer-wise hidden-state trajectories across generated tokens        |
++---------------------------------------------------------------------------------+
+                                         |
+                                         v
++---------------------------------------------------------------------------------+
+|                       92-FEATURE TRAJECTORY EXTRACTION                          |
+|   - Summarizes internal hidden-state geometry into 92 numerical features        |
++---------------------------------------------------------------------------------+
+                                         |
+                                         v
++---------------------------------------------------------------------------------+
+|                   LOGISTIC REGRESSION ANOMALY CLASSIFIER                        |
+|   - Evaluated via out-of-fold validation across 95 responses (0.769 ROC-AUC)    |
++---------------------------------------------------------------------------------+`,
+      technicalImplementation: [
+        "Captured hidden-state trajectories from a frozen GPT-2-medium model using PyTorch without altering model parameters.",
+        "Engineered a 92-feature representation summarizing hidden-state behavior per response.",
+        "Trained and evaluated a scikit-learn logistic-regression classifier using out-of-fold validation across 95 responses.",
+      ],
+      benchmarksTable: [
+        { category: "Classification", metric: "ROC-AUC Score", value: "0.769", verificationMethod: "Out-of-fold validation (95 responses)" },
+        { category: "Feature Extraction", metric: "Trajectory Features", value: "92 features", verificationMethod: "GPT-2-medium hidden states" },
+        { category: "Model Weights", metric: "Modifications", value: "0 (Frozen)", verificationMethod: "Zero gradient updates" },
+      ],
+      repositoryStructure: `TRACE_LM/
+├── features/                # Hidden-state trajectory capture & 92-feature extraction
+├── evaluation/              # Logistic-regression out-of-fold ROC-AUC validation
+└── README.md                # Experiment setup and results across 95 responses`,
+      limitations: [
+        "Evaluated on 95 responses using GPT-2-medium hidden states; scaling to larger frozen open-weight LLMs is future work.",
+      ],
+    },
+  },
 ];
 
 export const CERTIFICATIONS: Certification[] = [
   {
-    id: "coursera-cpp-specialization",
-    title: "Programming in C & C++ Specialization",
-    issuer: "Coursera",
-    date: "2024",
-    category: "Systems & C/C++",
-    credentialId: "JDZQIHG3188S",
-    verificationUrl: "https://www.coursera.org/account/accomplishments/verify/JDZQIHG3188S",
-    filePath: "/certificates/Coursera JDZQIHG3188S c and c  .pdf",
-    skills: ["C Systems Programming", "C++17/C++20", "Memory Management", "Pointers & Allocators", "POSIX APIs"],
-    highlight: "Hands-on certification covering low-level pointers, computer memory management, and structured software development in C and modern C++.",
-  },
-  {
-    id: "coursera-part-b",
-    title: "C++ Programming: Pointer and Memory Management",
-    issuer: "Coursera",
-    date: "2024",
-    category: "Systems & C/C++",
-    credentialId: "XYECZ6PJCNPX",
-    verificationUrl: "https://www.coursera.org/account/accomplishments/verify/XYECZ6PJCNPX",
-    filePath: "/certificates/Coursera XYECZ6PJCNPX part b.pdf",
-    skills: ["Object-Oriented C++", "Pointers & Memory", "Standard Template Library (STL)", "Data Structures"],
-    highlight: "Validated skills in memory allocation, pointer manipulation, and writing clean, crash-resistant C++ code.",
-  },
-  {
-    id: "coursera-sve5",
-    title: "C++ Programming: Object Oriented Design & Data Structures",
-    issuer: "Coursera",
-    date: "2024",
-    category: "Systems & C/C++",
-    credentialId: "SVE5DITJ4HK6",
-    verificationUrl: "https://www.coursera.org/account/accomplishments/verify/SVE5DITJ4HK6",
-    filePath: "/certificates/Coursera SVE5DITJ4HK6.pdf",
-    skills: ["Object-Oriented Design", "Memory Optimization", "Data Structures", "Encapsulation"],
-    highlight: "Practical mastery of modular object-oriented software design, reusable data structures, and memory efficiency.",
-  },
-  {
-    id: "coursera-71d6",
-    title: "C++ Programming: Advanced Data Structures & Algorithm Design",
-    issuer: "Coursera",
-    date: "2024",
-    category: "Systems & C/C++",
-    credentialId: "71D61XECPP6R",
-    verificationUrl: "https://www.coursera.org/account/accomplishments/verify/71D61XECPP6R",
-    filePath: "/certificates/Coursera 71D61XECPP6R.pdf",
-    skills: ["Advanced Algorithms", "Graph Theory", "Tree Traversal", "Computational Complexity"],
-    highlight: "Verification of efficient algorithm design, graph traversal, search trees, and writing fast, optimized software.",
-  },
-  {
     id: "liveai-internship",
-    title: "LiveAI AI Engineering Internship Completion & Recommendation",
+    title: "LiveAI Fine-tuning Large Language Models (20 h)",
     issuer: "LiveAI",
-    date: "Feb 2025 – Apr 2025",
+    date: "2025",
     category: "AI & ML",
     credentialId: "LIVEAI-ENG-2025",
     filePath: "/certificates/LIVE AI.pdf",
-    skills: ["Llama Fine-Tuning", "Mistral LoRA", "PEFT", "Tokenization Workflows", "SFT on GPUs"],
-    highlight: "Official certificate of internship completion fine-tuning open-source language models on GPU clusters with high training efficiency.",
+    skills: ["Llama Fine-Tuning", "Mistral LoRA", "PEFT", "transformers", "SFT on Colab"],
+    highlight: "20-hour intensive certification and internship training fine-tuning open-source LLMs (Llama, Mistral) with PEFT/LoRA.",
   },
   {
-    id: "cpp-cert-direct",
-    title: "Advanced C++ Professional Competency",
-    issuer: "Verified Academy",
+    id: "liveai-ai-agents",
+    title: "LiveAI AI Agents Course (20 h)",
+    issuer: "LiveAI",
+    date: "2025",
+    category: "AI & ML",
+    filePath: "/certificates/LIVE AI 2.pdf",
+    skills: ["AI Agents", "LLM Tool Use", "Agent Workflows", "Prompt Engineering"],
+    highlight: "20-hour specialized certification covering structured AI agent orchestration, tool calling, and reliable multi-step workflows.",
+  },
+  {
+    id: "programming-using-java",
+    title: "Programming using Java",
+    issuer: "Accredited Technical Certification",
     date: "2024",
-    category: "Systems & C/C++",
-    credentialId: "CPP-PROF-2024",
-    filePath: "/certificates/c++_certificate.jpg",
-    skills: ["Modern C++", "Object-Oriented Design", "Memory Safety", "Pointers"],
-    highlight: "Certified proficiency in modern C++ object-oriented architecture and safe system resource management.",
+    category: "Software Engineering",
+    filePath: "/certificates/JAVA CERTIFICATION.pdf",
+    skills: ["Java", "Object-Oriented Programming", "Data Structures", "Problem Solving"],
+    highlight: "Certified proficiency in core Java programming, object-oriented principles, and algorithmic problem solving.",
   },
   {
     id: "tantrotsav-tech-fest",
@@ -797,54 +837,127 @@ export const CERTIFICATIONS: Certification[] = [
   },
 ];
 
+export const VIRTUAL_EXPERIENCE_CERTIFICATIONS: Certification[] = [
+  {
+    id: "forage-bcg-x-data-science",
+    title: "Data Science Job Simulation",
+    issuer: "BCG X · Forage",
+    date: "Nov 24, 2026",
+    category: "Virtual Experience",
+    credentialId: "6b02bc1bc3d488abab9a970c",
+    filePath: "/certificates/bcg-x-data-science.pdf",
+    skills: ["Business Problem Framing", "EDA & Data Cleaning", "Feature Engineering", "Modeling & Evaluation"],
+    highlight:
+      "Completed practical tasks in background research, framing the business problem, exploratory data analysis and cleaning, feature engineering, and modeling and evaluation.",
+  },
+  {
+    id: "forage-bcg-x-genai",
+    title: "GenAI Job Simulation",
+    issuer: "BCG X · Forage",
+    date: "Nov 28, 2026",
+    category: "Virtual Experience",
+    credentialId: "6b0a9c0a7b85fbf8f2022e9d",
+    filePath: "/certificates/bcg-x-genai.pdf",
+    skills: ["Data Extraction", "Financial Analysis", "AI Financial Chatbot", "GenAI"],
+    highlight:
+      "Completed practical tasks in data extraction and initial analysis, and developing an AI-powered financial chatbot.",
+  },
+  {
+    id: "forage-tata-genai-analytics",
+    title: "GenAI Powered Data Analytics Job Simulation",
+    issuer: "Tata · Forage",
+    date: "Nov 29, 2026",
+    category: "Virtual Experience",
+    credentialId: "6b0c35806fecd245adfd3678",
+    filePath: "/certificates/tata-genai-analytics.pdf",
+    skills: ["EDA & Risk Profiling", "Predicting Delinquency with AI", "Data Storytelling", "AI Collections Strategy"],
+    highlight:
+      "Completed practical tasks in exploratory data analysis and risk profiling, predicting delinquency with AI, business report and data storytelling, and implementing an AI-driven collections strategy.",
+  },
+];
+
 export const EXPERIENCE_ITEMS: ExperienceItem[] = [
   {
-    role: "AI Intern",
+    role: "Artificial Intelligence Intern",
     company: "LiveAI",
-    period: "02/2025 – 04/2025",
+    period: "Feb 2025 – Apr 2025",
     type: "Internship (Remote)",
     location: "Remote",
     points: [
-      "Fine-tuned open-source AI models (Llama and Mistral) to make them faster and more accurate on specialized company tasks.",
-      "Used modern training techniques (PEFT and LoRA) to cut GPU memory usage by over 60%, allowing models to train on low-cost hardware.",
-      "Built automated pipelines to clean data, evaluate model answers, and ensure AI outputs consistently followed required formats.",
-      "Benchmarked prompt instructions and model speed to ensure reliable performance in production tools.",
+      "Ran fine-tuning experiments on open-source LLMs (Llama, Mistral) using Hugging Face (transformers, datasets, trl).",
+      "Applied PEFT and LoRA to fit fine-tuning within limited GPU memory.",
+      "Built dataset formatting and supervised fine-tuning (SFT) evaluation pipelines on Google Colab to monitor convergence.",
     ],
-    techStack: ["Python", "PyTorch", "Hugging Face Transformers", "PEFT", "LoRA", "Llama 3", "Mistral", "Google Colab", "CUDA"],
+    techStack: ["Python", "Hugging Face (transformers, datasets, trl)", "PEFT", "LoRA", "Llama", "Mistral", "Google Colab", "SFT"],
+  },
+];
+
+export const VIRTUAL_EXPERIENCE_ITEMS: VirtualExperienceItem[] = [
+  {
+    title: "BCG X Data Science",
+    organization: "BCG X",
+    type: "Virtual Experience",
+    points: [
+      "Analyzed customer churn using Python, Pandas and NumPy; trained a Random Forest model achieving 50% recall.",
+      "Applied business problem framing, EDA, feature engineering and model evaluation to develop client-focused recommendations.",
+    ],
+    techStack: ["Python", "Pandas", "NumPy", "scikit-learn", "Random Forest", "EDA"],
+  },
+  {
+    title: "BCG GenAI",
+    organization: "BCG",
+    type: "Virtual Experience",
+    points: [
+      "Analyzed 10-K and 10-Q financial documents and developed a GenAI chatbot to extract financial insights.",
+      "Learned to transform extracted financial metrics into accessible, user-facing insights through a financial chatbot.",
+    ],
+    techStack: ["GenAI", "Financial Document Analysis", "10-K / 10-Q Extraction", "Python"],
+  },
+  {
+    title: "Tata GenAI Powered Data Analytics",
+    organization: "Tata",
+    type: "Virtual Experience",
+    points: [
+      "Performed customer risk profiling and delinquency prediction, developing responsible AI-driven collections recommendations.",
+      "Applied data-quality assessment, predictive modelling with GenAI tools and responsible decision-making to support business strategy.",
+    ],
+    techStack: ["GenAI Analytics", "Risk Profiling", "Delinquency Prediction", "Data Quality Assessment"],
   },
 ];
 
 export const EDUCATION_ITEMS: EducationItem[] = [
   {
-    degree: "B.Tech in Computer Science and Engineering",
-    institution: "Amrita Vishwa Vidyapeetham",
-    period: "2024 – 2028 (2nd Year)",
+    degree: "B.Tech in Computer Science and Engineering (AI & ML)",
+    institution: "Amrita Vishwa Vidyapeetham, Chennai",
+    period: "2024 – 2028",
     location: "Chennai, India",
-    score: "CGPA: 7.02 / 10.0",
+    score: "CGPA: 7.04 / 10.0",
     coursework: [
+      "Computer Vision",
+      "Big Data",
+      "Speech Processing",
       "Machine Learning",
       "Deep Learning",
       "Natural Language Processing",
       "Operating Systems",
       "Computer Networks",
-      "Database Management Systems (DBMS)",
-      "Data Structures & Algorithms (DSA)",
-      "Object-Oriented Programming (OOP)",
+      "DBMS",
       "Cloud Computing",
-      "Robotics (ROS2)",
+      "Object-Oriented Programming",
+      "Data Structures & Algorithms",
     ],
     achievements: [
-      "Winner (1st Place among 97 Teams) — FLASH National Hackathon (PillPal platform)",
+      "Winner (1st Place among 97 Teams), FLASH National Hackathon — full-stack medication adherence platform",
       "Core contributor to open-source software and developer tools",
       "Represented university in Tantrotsav Technical Fest",
     ],
   },
   {
-    degree: "Senior Secondary / Class XII (MPC)",
+    degree: "Class XII (Senior Secondary)",
     institution: "Sri Chaitanya Junior College",
     period: "2023 – 2024",
     location: "Hyderabad, India",
-    score: "Aggregate: 88.7%",
+    score: "Aggregate Score: 88.7%",
     achievements: ["Strong foundation in Mathematics, Physics, and analytical problem solving"],
   },
 ];
@@ -852,23 +965,23 @@ export const EDUCATION_ITEMS: EducationItem[] = [
 export const SKILL_CATEGORIES = [
   {
     category: "Programming Languages",
-    skills: ["Python (3.12/3.14)", "C", "C++ (17/20)", "TypeScript", "JavaScript", "SQL", "Bash / Shell"],
+    skills: ["Python", "Java", "C", "C++", "SQL", "TypeScript", "JavaScript", "Bash / Shell"],
   },
   {
-    category: "AI & Machine Learning",
-    skills: ["PyTorch", "Hugging Face", "Model Fine-Tuning (LoRA)", "FlashAttention", "Ollama", "ONNX Runtime", "Scikit-Learn", "Vector Databases", "Prompt Engineering"],
+    category: "ML & Deep Learning",
+    skills: ["NumPy", "Pandas", "Matplotlib", "scikit-learn", "LLM", "PyTorch", "YOLO", "OpenCV", "Hugging Face (PEFT / LoRA)", "FlashAttention", "Ollama", "ONNX Runtime"],
   },
   {
-    category: "Linux & Security",
-    skills: ["Linux PAM Login Hooks", "UNIX Sockets", "Webcam Video Streams (V4L2)", "Anti-Spoofing Checks", "AES-256 Encryption", "Web Security (SSRF Defense)", "Docker"],
+    category: "Databases",
+    skills: ["MySQL", "MongoDB", "SQLite"],
   },
   {
-    category: "Backend & Databases",
-    skills: ["FastAPI", "Python Flask", "Express.js / Node.js", "Pydantic v2", "Math Solvers (SciPy)", "Risk Simulation", "MySQL Database Pools", "SQLite"],
+    category: "Tools & Platforms",
+    skills: ["GitHub", "n8n", "Anaconda", "Streamlit", "Flask", "Apache Spark", "Apache Hadoop", "Excel", "FastAPI", "Docker", "Next.js"],
   },
   {
-    category: "Web & Developer Tools",
-    skills: ["Next.js 15", "React 18", "Tailwind CSS", "Framer Motion", "Vite", "Git & GitHub", "Automated Testing (Pytest)", "Vitest", "Vercel"],
+    category: "Systems & Security",
+    skills: ["Linux PAM Login Hooks", "UNIX Sockets", "Webcam Video Streams (V4L2)", "Anti-Spoofing Checks", "AES-256 Encryption", "SSRF Defense"],
   },
 ];
 

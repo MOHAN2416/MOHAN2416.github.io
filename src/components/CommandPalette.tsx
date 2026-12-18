@@ -8,7 +8,6 @@ import { useDialogFocus } from "@/lib/useDialogFocus";
 import {
   Search,
   FileText,
-  Terminal,
   ExternalLink,
   Mail,
   Phone,
@@ -29,7 +28,7 @@ interface CommandPaletteProps {
 
 interface CommandItem {
   id: string;
-  category: "Projects" | "Live Demos" | "Quick Actions" | "Navigation";
+  category: "Projects" | "Quick Actions" | "Navigation";
   title: string;
   subtitle: string;
   badge?: string;
@@ -72,17 +71,9 @@ export function CommandPalette({ isOpen, onClose, onOpenResume }: CommandPalette
       id: "nav-projects",
       category: "Navigation",
       title: "All Projects",
-      subtitle: "Browse all 6 projects with case studies and code",
+      subtitle: `Browse all ${PROJECTS.length} projects with case studies and code`,
       icon: <Layers className="w-4 h-4 text-accent" />,
       action: () => router.push("/projects"),
-    },
-    {
-      id: "nav-playground",
-      category: "Navigation",
-      title: "Live Demos",
-      subtitle: "Interactive project simulations running in your browser",
-      icon: <Terminal className="w-4 h-4 text-accent" />,
-      action: () => router.push("/playground"),
     },
     {
       id: "nav-experience",
@@ -118,17 +109,6 @@ export function CommandPalette({ isOpen, onClose, onOpenResume }: CommandPalette
       badge: project.cardMetrics[0].value,
       icon: <FileText className="w-4 h-4 text-accent" />,
       action: () => router.push(`/projects/${project.slug}`),
-    })),
-
-    // 6 Live Demos
-    ...PROJECTS.map((project) => ({
-      id: `lab-${project.demoType}`,
-      category: "Live Demos" as const,
-      title: `${project.title} Live Demo`,
-      subtitle: `Try ${project.title} right in your browser`,
-      badge: project.demoType,
-      icon: <Terminal className="w-4 h-4 text-success" />,
-      action: () => router.push(`/playground?tab=${project.demoType}`),
     })),
 
     // Quick Actions
@@ -220,7 +200,7 @@ export function CommandPalette({ isOpen, onClose, onOpenResume }: CommandPalette
       const target = filteredItems[selectedIndex];
       if (target) {
         target.action();
-        if (target.id.startsWith("nav-") || target.id.startsWith("proj-") || target.id.startsWith("lab-")) {
+        if (target.id.startsWith("nav-") || target.id.startsWith("proj-")) {
           onClose();
         }
       }
@@ -257,7 +237,7 @@ export function CommandPalette({ isOpen, onClose, onOpenResume }: CommandPalette
               setQuery(e.target.value);
               setSelectedIndex(0);
             }}
-            placeholder="Search projects, demos, actions, or pages... (Type to filter)"
+            placeholder="Search projects, actions, or pages... (Type to filter)"
             aria-label="Search commands"
             className="w-full bg-transparent text-sm text-fg placeholder:text-fg-subtle focus:outline-none font-sans"
           />
@@ -292,7 +272,7 @@ export function CommandPalette({ isOpen, onClose, onOpenResume }: CommandPalette
           {filteredItems.length === 0 ? (
             <div className="p-8 text-center text-xs text-fg-muted space-y-1">
               <p>No matching commands found for &quot;{query}&quot;</p>
-              <p className="text-[11px] text-fg-subtle font-mono">Try searching for &quot;vidura&quot;, &quot;resume&quot;, &quot;demo&quot;, or &quot;python&quot;</p>
+              <p className="text-[11px] text-fg-subtle font-mono">Try searching for &quot;vidura&quot;, &quot;resume&quot;, or &quot;python&quot;</p>
             </div>
           ) : (
             filteredItems.map((item, idx) => {
@@ -302,7 +282,7 @@ export function CommandPalette({ isOpen, onClose, onOpenResume }: CommandPalette
                   key={item.id}
                   onClick={() => {
                     item.action();
-                    if (item.id.startsWith("nav-") || item.id.startsWith("proj-") || item.id.startsWith("lab-")) {
+                    if (item.id.startsWith("nav-") || item.id.startsWith("proj-")) {
                       onClose();
                     }
                   }}

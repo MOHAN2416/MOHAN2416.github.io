@@ -3,19 +3,20 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { PROJECTS } from "@/lib/data";
-import { GitBranch, ArrowRight, Cpu, Shield, Ship, Layers, Terminal } from "lucide-react";
+import { GitBranch, ArrowRight, Cpu, Shield, Ship, Layers } from "lucide-react";
 import { GlassCard } from "@/components/ui/GlassCard";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Tag } from "@/components/ui/Tag";
 import { AnimatedNumber } from "@/components/ui/AnimatedNumber";
 
-const CATEGORIES = ["All (6)", "AI Agents & LLMs", "Systems & Security", "Optimization & Full-Stack"];
+const ALL_LABEL = `All (${PROJECTS.length})`;
+const CATEGORIES = [ALL_LABEL, "AI Agents & LLMs", "Systems & Security", "Optimization & Full-Stack"];
 
 export default function ProjectsDirectoryPage() {
-  const [activeCategory, setActiveCategory] = useState("All (6)");
+  const [activeCategory, setActiveCategory] = useState(ALL_LABEL);
 
   const filteredProjects = PROJECTS.filter((p) => {
-    if (activeCategory === "All (6)") return true;
+    if (activeCategory === ALL_LABEL) return true;
     return p.category === activeCategory;
   });
 
@@ -41,7 +42,7 @@ export default function ProjectsDirectoryPage() {
             { label: "Projects" },
           ]}
           title="Featured Projects Showcase"
-          description="Explore all 6 projects with interactive simulations, verified test results, and public open-source repositories on GitHub."
+          description={`Explore all ${PROJECTS.length} projects with verified benchmarks, case studies, and public open-source repositories on GitHub.`}
         />
 
         {/* Glass Segmented Filter */}
@@ -148,15 +149,7 @@ export default function ProjectsDirectoryPage() {
             </div>
 
             {/* Bottom Actions Bar */}
-            <div className="mt-auto px-6 py-4 bg-elevated/50 border-t border-line/10 flex flex-wrap items-center justify-between gap-2.5">
-              <Link
-                href={`/playground?tab=${project.demoType}`}
-                className="inline-flex items-center gap-1.5 text-xs font-mono text-fg-muted hover:text-fg transition-colors px-2.5 py-1.5 rounded-sm bg-elevated/80 border border-line/10 hover:border-accent/40 whitespace-nowrap"
-              >
-                <Terminal className="w-3 h-3 text-accent" aria-hidden="true" />
-                <span>Try Live Demo &rarr;</span>
-              </Link>
-
+            <div className="mt-auto px-6 py-4 bg-elevated/50 border-t border-line/10 flex flex-wrap items-center justify-end gap-2.5">
               <Link
                 href={`/projects/${project.slug}`}
                 className="btn btn-primary px-3.5 py-2 rounded-sm text-xs font-semibold whitespace-nowrap"
