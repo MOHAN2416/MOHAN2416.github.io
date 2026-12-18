@@ -40,7 +40,7 @@ ${CANDIDATE_PROFILE.summary}
 ---
 
 ## EDUCATION
-- **Amrita Vishwa Vidyapeetham, Chennai, India** — B.Tech in Computer Science & Engineering (2024–2028), CGPA: 7.02/10.0
+- **Amrita Vishwa Vidyapeetham, Chennai, India** — B.Tech in Computer Science & Engineering (2024–2028), CGPA: 7.04/10.0
 - **Sri Chaitanya Junior College, Hyderabad, India** — Class XII MPC (2023–2024), Aggregate: 88.7%
 
 ---

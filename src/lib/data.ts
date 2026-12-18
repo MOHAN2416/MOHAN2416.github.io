@@ -820,7 +820,7 @@ export const EDUCATION_ITEMS: EducationItem[] = [
     institution: "Amrita Vishwa Vidyapeetham",
     period: "2024 – 2028 (2nd Year)",
     location: "Chennai, India",
-    score: "CGPA: 7.02 / 10.0",
+    score: "CGPA: 7.04 / 10.0",
     coursework: [
       "Machine Learning",
       "Deep Learning",

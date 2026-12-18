@@ -178,7 +178,7 @@ During his internship at **LiveAI**, Mohan trained and fine-tuned open-source AI
 
 * **Amrita Vishwa Vidyapeetham, Chennai, India**
   * **Degree:** B.Tech in Computer Science and Engineering (2nd Year, 2024–2028)
-  * **Grade:** CGPA: **7.02 / 10.0**
+  * **Grade:** CGPA: **7.04 / 10.0**
   * **Key Subjects:** Machine Learning, Deep Learning, Natural Language Processing, Operating Systems, Computer Networks, Databases (DBMS), Data Structures & Algorithms, Object-Oriented Programming, Cloud Computing, and Robotics.
 * **Sri Chaitanya Junior College, Hyderabad, India**
   * **High School (Math, Physics, Chemistry, 2023–2024):** **88.7%**`,
