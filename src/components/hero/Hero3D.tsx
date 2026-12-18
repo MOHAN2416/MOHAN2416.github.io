@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import * as THREE from "three";
+import { MathUtils, type Group, type Mesh } from "three";
 
 interface PointerTarget {
   x: number;
@@ -12,22 +12,22 @@ interface PointerTarget {
 const MAX_PARALLAX_RAD = 0.35;
 
 function HeroSculpture({ pointerRef }: { pointerRef: React.MutableRefObject<PointerTarget> }) {
-  const rootRef = useRef<THREE.Group>(null);
-  const coreRef = useRef<THREE.Mesh>(null);
-  const wireRef = useRef<THREE.Mesh>(null);
-  const ringOneRef = useRef<THREE.Mesh>(null);
-  const ringTwoRef = useRef<THREE.Mesh>(null);
+  const rootRef = useRef<Group>(null);
+  const coreRef = useRef<Mesh>(null);
+  const wireRef = useRef<Mesh>(null);
+  const ringOneRef = useRef<Mesh>(null);
+  const ringTwoRef = useRef<Mesh>(null);
 
   useFrame((state, delta) => {
     const dt = Math.min(delta, 0.05);
     const t = state.clock.elapsedTime;
 
     if (rootRef.current) {
-      const targetRotX = THREE.MathUtils.clamp(-pointerRef.current.y * MAX_PARALLAX_RAD, -MAX_PARALLAX_RAD, MAX_PARALLAX_RAD);
-      const targetRotY = THREE.MathUtils.clamp(pointerRef.current.x * MAX_PARALLAX_RAD, -MAX_PARALLAX_RAD, MAX_PARALLAX_RAD);
+      const targetRotX = MathUtils.clamp(-pointerRef.current.y * MAX_PARALLAX_RAD, -MAX_PARALLAX_RAD, MAX_PARALLAX_RAD);
+      const targetRotY = MathUtils.clamp(pointerRef.current.x * MAX_PARALLAX_RAD, -MAX_PARALLAX_RAD, MAX_PARALLAX_RAD);
 
-      rootRef.current.rotation.x = THREE.MathUtils.lerp(rootRef.current.rotation.x, targetRotX, 0.06);
-      rootRef.current.rotation.y = THREE.MathUtils.lerp(rootRef.current.rotation.y, targetRotY, 0.06);
+      rootRef.current.rotation.x = MathUtils.lerp(rootRef.current.rotation.x, targetRotX, 0.06);
+      rootRef.current.rotation.y = MathUtils.lerp(rootRef.current.rotation.y, targetRotY, 0.06);
       rootRef.current.position.y = Math.sin(t * 0.85) * 0.09;
     }
 

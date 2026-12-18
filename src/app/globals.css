@@ -134,8 +134,8 @@
   /* Allowed ONLY on navbar, hero panel, featured project panels, and modal/overlay surfaces */
   .glass-blur {
     background: linear-gradient(180deg, var(--glass-top), var(--glass-bottom));
-    backdrop-filter: blur(var(--glass-blur));
     -webkit-backdrop-filter: blur(var(--glass-blur));
+    backdrop-filter: blur(var(--glass-blur));
     border: 1px solid var(--glass-border);
     box-shadow: inset 0 1px 0 0 var(--glass-highlight), var(--glass-shadow);
   }

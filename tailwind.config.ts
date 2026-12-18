@@ -14,6 +14,11 @@ export default {
     "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
+    textColor: ({ theme }) => {
+      const colors = { ...theme("colors") };
+      delete colors.base;
+      return colors;
+    },
     extend: {
       colors: {
         base: token("--base"),
