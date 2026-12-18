@@ -69,7 +69,7 @@ export interface Certification {
   title: string;
   issuer: string;
   date: string;
-  category: "AI & ML" | "Hackathon & Honors" | "Software Engineering";
+  category: "AI & ML" | "Hackathon & Honors" | "Software Engineering" | "Virtual Experience";
   credentialId?: string;
   verificationUrl?: string;
   filePath?: string;
@@ -834,6 +834,45 @@ export const CERTIFICATIONS: Certification[] = [
     filePath: "/certificates/2cf8c0e2-2db4-4611-ac4c-fc7b519fe054 (1).pdf",
     skills: ["Software Architecture", "Data Structures", "Code Quality", "Testing"],
     highlight: "Validated technical competency across practical software engineering, data structures, and code testing.",
+  },
+];
+
+export const VIRTUAL_EXPERIENCE_CERTIFICATIONS: Certification[] = [
+  {
+    id: "forage-bcg-x-data-science",
+    title: "Data Science Job Simulation",
+    issuer: "BCG X · Forage",
+    date: "Nov 24, 2026",
+    category: "Virtual Experience",
+    credentialId: "6b02bc1bc3d488abab9a970c",
+    filePath: "/certificates/bcg-x-data-science.pdf",
+    skills: ["Business Problem Framing", "EDA & Data Cleaning", "Feature Engineering", "Modeling & Evaluation"],
+    highlight:
+      "Completed practical tasks in background research, framing the business problem, exploratory data analysis and cleaning, feature engineering, and modeling and evaluation.",
+  },
+  {
+    id: "forage-bcg-x-genai",
+    title: "GenAI Job Simulation",
+    issuer: "BCG X · Forage",
+    date: "Nov 28, 2026",
+    category: "Virtual Experience",
+    credentialId: "6b0a9c0a7b85fbf8f2022e9d",
+    filePath: "/certificates/bcg-x-genai.pdf",
+    skills: ["Data Extraction", "Financial Analysis", "AI Financial Chatbot", "GenAI"],
+    highlight:
+      "Completed practical tasks in data extraction and initial analysis, and developing an AI-powered financial chatbot.",
+  },
+  {
+    id: "forage-tata-genai-analytics",
+    title: "GenAI Powered Data Analytics Job Simulation",
+    issuer: "Tata · Forage",
+    date: "Nov 29, 2026",
+    category: "Virtual Experience",
+    credentialId: "6b0c35806fecd245adfd3678",
+    filePath: "/certificates/tata-genai-analytics.pdf",
+    skills: ["EDA & Risk Profiling", "Predicting Delinquency with AI", "Data Storytelling", "AI Collections Strategy"],
+    highlight:
+      "Completed practical tasks in exploratory data analysis and risk profiling, predicting delinquency with AI, business report and data storytelling, and implementing an AI-driven collections strategy.",
   },
 ];
 
