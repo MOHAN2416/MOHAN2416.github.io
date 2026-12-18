@@ -15,31 +15,37 @@ export function AmbientBackground() {
 
     let active = false;
     let rafId: number | null = null;
-    let targetX = 0;
-    let targetY = 0;
-    let currentX = 0;
-    let currentY = 0;
+    let targetX = window.innerWidth * 0.5;
+    let targetY = window.innerHeight * 0.5;
+    let currentX = targetX;
+    let currentY = targetY;
+    let targetZoom = 1;
+    let currentZoom = 1;
 
-    const applyVars = (x: number, y: number) => {
+    const applyVars = (x: number, y: number, zoom: number) => {
       el.style.setProperty("--grid-mx", `${x.toFixed(1)}px`);
       el.style.setProperty("--grid-my", `${y.toFixed(1)}px`);
+      el.style.setProperty("--grid-zoom", zoom.toFixed(4));
     };
 
     const tick = () => {
       const dx = targetX - currentX;
       const dy = targetY - currentY;
+      const dz = targetZoom - currentZoom;
 
-      if (Math.abs(dx) <= 0.35 && Math.abs(dy) <= 0.35) {
+      if (Math.abs(dx) <= 0.35 && Math.abs(dy) <= 0.35 && Math.abs(dz) <= 0.001) {
         currentX = targetX;
         currentY = targetY;
-        applyVars(currentX, currentY);
+        currentZoom = targetZoom;
+        applyVars(currentX, currentY, currentZoom);
         rafId = null;
         return;
       }
 
-      currentX += dx * 0.18;
-      currentY += dy * 0.18;
-      applyVars(currentX, currentY);
+      currentX += dx * 0.16;
+      currentY += dy * 0.16;
+      currentZoom += dz * 0.12;
+      applyVars(currentX, currentY, currentZoom);
       rafId = window.requestAnimationFrame(tick);
     };
 
@@ -50,17 +56,16 @@ export function AmbientBackground() {
 
       targetX = e.clientX;
       targetY = e.clientY;
+      targetZoom = 1.14;
 
       if (!active) {
         active = true;
         currentX = targetX;
         currentY = targetY;
-        applyVars(currentX, currentY);
+        applyVars(currentX, currentY, currentZoom);
         el.style.setProperty("--grid-hover", "1");
-        return;
       }
 
-      el.style.setProperty("--grid-hover", "1");
       if (rafId === null) {
         rafId = window.requestAnimationFrame(tick);
       }
@@ -68,7 +73,11 @@ export function AmbientBackground() {
 
     const handlePointerLeave = () => {
       active = false;
+      targetZoom = 1;
       el.style.setProperty("--grid-hover", "0");
+      if (rafId === null && currentZoom !== 1) {
+        rafId = window.requestAnimationFrame(tick);
+      }
     };
 
     window.addEventListener("pointermove", handlePointerMove, { passive: true });
@@ -91,9 +100,13 @@ export function AmbientBackground() {
       <div className="aurora-blob aurora-blob-cyan top-[18%] -right-44 w-[560px] h-[560px] animate-aurora-b" />
       <div className="aurora-blob aurora-blob-violet -bottom-52 left-[28%] w-[640px] h-[640px] animate-aurora-c" />
       <div ref={gridMaskRef} className="aurora-grid-mask">
-        <div className="aurora-grid animate-grid-drift" />
+        <div className="aurora-grid-zoom">
+          <div className="aurora-grid animate-grid-drift" />
+        </div>
         <div className="aurora-grid-hover">
-          <div className="aurora-grid aurora-grid-glow animate-grid-drift" />
+          <div className="aurora-grid-zoom">
+            <div className="aurora-grid aurora-grid-glow animate-grid-drift" />
+          </div>
         </div>
         <div className="aurora-grid-halo" />
         <div className="aurora-grid-beam-x animate-grid-beam-x" />

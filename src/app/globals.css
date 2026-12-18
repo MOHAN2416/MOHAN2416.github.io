@@ -265,6 +265,15 @@
     -webkit-mask-image: radial-gradient(ellipse 85% 70% at 50% 18%, black 22%, transparent 100%);
   }
 
+  .aurora-grid-zoom {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    transform-origin: var(--grid-mx, 50%) var(--grid-my, 50%);
+    transform: scale(var(--grid-zoom, 1));
+    will-change: transform;
+  }
+
   .aurora-grid {
     position: absolute;
     inset: -56px;
@@ -389,6 +398,7 @@
   }
 
   .aurora-blob,
+  .aurora-grid-zoom,
   .aurora-grid,
   .aurora-grid-beam-x,
   .aurora-grid-beam-y {
