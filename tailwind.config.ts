@@ -85,7 +85,7 @@ export default {
         label: ["0.75rem", { lineHeight: "1rem", letterSpacing: "0.12em" }],
       },
       maxWidth: {
-        container: "1200px",
+        container: "1440px",
       },
       borderRadius: {
         sm: "10px",

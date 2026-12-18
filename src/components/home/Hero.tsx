@@ -13,7 +13,7 @@ export function Hero() {
   const words = CANDIDATE_PROFILE.name.split(" ");
 
   return (
-    <section className="relative w-full max-w-container mx-auto px-5 sm:px-8 pt-6 sm:pt-10">
+    <section className="relative w-full max-w-container mx-auto px-5 sm:px-8 pt-2 sm:pt-6">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
         {/* Left: Editorial Copy & CTAs */}
         <div className="lg:col-span-7 space-y-6">
@@ -46,7 +46,7 @@ export function Hero() {
             {CANDIDATE_PROFILE.headline}
           </p>
 
-          <p className="text-body-lg text-fg-muted leading-relaxed font-sans max-w-2xl">
+          <p className="text-body-lg text-fg-muted leading-relaxed font-sans max-w-3xl">
             {CANDIDATE_PROFILE.bio}
           </p>
 
@@ -66,7 +66,7 @@ export function Hero() {
 
         {/* Right: Fixed-aspect 3D / Fallback Panel (zero CLS) */}
         <div className="lg:col-span-5">
-          <div className="glass-blur relative w-full max-w-[560px] aspect-square mx-auto rounded-xl overflow-hidden">
+          <div className="glass-blur relative w-full max-w-[580px] aspect-square mx-auto lg:ml-auto lg:mr-0 rounded-xl overflow-hidden">
             <Hero3DLoader />
           </div>
         </div>

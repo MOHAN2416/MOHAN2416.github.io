@@ -7,7 +7,7 @@ import { ExperienceBanner } from "@/components/home/ExperienceBanner";
 
 export default function HomePage() {
   return (
-    <div className="space-y-20 sm:space-y-28 py-10 sm:py-16">
+    <div className="space-y-16 sm:space-y-20 py-6 sm:py-10">
       <Hero />
       <FocusAreas />
       <FeaturedWork />

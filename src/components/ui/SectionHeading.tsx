@@ -25,7 +25,7 @@ export function SectionHeading({
         centered ? "items-center text-center" : "md:flex-row md:items-end md:justify-between"
       } ${className}`}
     >
-      <div className={`space-y-3 ${centered ? "max-w-2xl" : "max-w-2xl"}`}>
+      <div className={`space-y-3 ${centered ? "max-w-2xl" : "max-w-3xl"}`}>
         {eyebrow ? (
           <div className="text-label font-mono uppercase text-accent tracking-[0.12em]">
             {eyebrow}
