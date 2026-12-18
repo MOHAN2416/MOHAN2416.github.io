@@ -116,7 +116,7 @@ export function AmbientBackground() {
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            "radial-gradient(ellipse 85% 60% at 50% 0%, transparent 45%, rgb(var(--base) / 0.72) 100%)",
+            "radial-gradient(ellipse 100% 100% at 50% 50%, transparent 68%, rgb(var(--base) / 0.28) 100%)",
         }}
       />
     </div>

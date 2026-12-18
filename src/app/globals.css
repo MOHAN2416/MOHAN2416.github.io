@@ -261,8 +261,6 @@
     position: absolute;
     inset: 0;
     overflow: hidden;
-    mask-image: radial-gradient(ellipse 85% 70% at 50% 18%, black 22%, transparent 100%);
-    -webkit-mask-image: radial-gradient(ellipse 85% 70% at 50% 18%, black 22%, transparent 100%);
   }
 
   .aurora-grid-zoom {
@@ -276,7 +274,7 @@
 
   .aurora-grid {
     position: absolute;
-    inset: -56px;
+    inset: -112px;
     background-size: 56px 56px;
     background-image:
       linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
