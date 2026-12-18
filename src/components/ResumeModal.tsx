@@ -72,7 +72,7 @@ ${CANDIDATE_PROFILE.summary}
 
 ## ACHIEVEMENTS & CERTIFICATIONS
 - **Winner (1st Place among 97 Teams), FLASH National Hackathon**: full-stack medication adherence platform.
-- **Certifications**: LiveAI Fine-tuning Large Language Models (20 h) | LiveAI AI Agents Course (20 h) | Coursera Coding for Everyone: C and C++ Specialization (UC Santa Cruz) | Programming using Java
+- **Certifications**: LiveAI Fine-tuning Large Language Models (20 h) | LiveAI AI Agents Course (20 h) | Programming using Java
 `;
     navigator.clipboard.writeText(md);
     setCopied(true);
@@ -264,7 +264,7 @@ ${CANDIDATE_PROFILE.summary}
               </p>
             </div>
             <p className="text-[11px] font-mono text-zinc-600 pt-1">
-              <strong className="text-zinc-900">Certifications:</strong> LiveAI Fine-tuning Large Language Models (20 h) &bull; LiveAI AI Agents Course (20 h) &bull; Coursera Coding for Everyone: C and C++ Specialization (UC Santa Cruz) &bull; Programming using Java
+              <strong className="text-zinc-900">Certifications:</strong> LiveAI Fine-tuning Large Language Models (20 h) &bull; LiveAI AI Agents Course (20 h) &bull; Programming using Java
             </p>
           </div>
 

@@ -69,7 +69,7 @@ export interface Certification {
   title: string;
   issuer: string;
   date: string;
-  category: "AI & ML" | "Systems & C/C++" | "Hackathon & Honors" | "Software Engineering";
+  category: "AI & ML" | "Hackathon & Honors" | "Software Engineering";
   credentialId?: string;
   verificationUrl?: string;
   filePath?: string;
@@ -783,54 +783,6 @@ export const PROJECTS: Project[] = [
 
 export const CERTIFICATIONS: Certification[] = [
   {
-    id: "coursera-cpp-specialization",
-    title: "Programming in C & C++ Specialization",
-    issuer: "Coursera",
-    date: "2024",
-    category: "Systems & C/C++",
-    credentialId: "JDZQIHG3188S",
-    verificationUrl: "https://www.coursera.org/account/accomplishments/verify/JDZQIHG3188S",
-    filePath: "/certificates/Coursera JDZQIHG3188S c and c  .pdf",
-    skills: ["C Systems Programming", "C++17/C++20", "Memory Management", "Pointers & Allocators", "POSIX APIs"],
-    highlight: "Hands-on certification covering low-level pointers, computer memory management, and structured software development in C and modern C++.",
-  },
-  {
-    id: "coursera-part-b",
-    title: "C++ Programming: Pointer and Memory Management",
-    issuer: "Coursera",
-    date: "2024",
-    category: "Systems & C/C++",
-    credentialId: "XYECZ6PJCNPX",
-    verificationUrl: "https://www.coursera.org/account/accomplishments/verify/XYECZ6PJCNPX",
-    filePath: "/certificates/Coursera XYECZ6PJCNPX part b.pdf",
-    skills: ["Object-Oriented C++", "Pointers & Memory", "Standard Template Library (STL)", "Data Structures"],
-    highlight: "Validated skills in memory allocation, pointer manipulation, and writing clean, crash-resistant C++ code.",
-  },
-  {
-    id: "coursera-sve5",
-    title: "C++ Programming: Object Oriented Design & Data Structures",
-    issuer: "Coursera",
-    date: "2024",
-    category: "Systems & C/C++",
-    credentialId: "SVE5DITJ4HK6",
-    verificationUrl: "https://www.coursera.org/account/accomplishments/verify/SVE5DITJ4HK6",
-    filePath: "/certificates/Coursera SVE5DITJ4HK6.pdf",
-    skills: ["Object-Oriented Design", "Memory Optimization", "Data Structures", "Encapsulation"],
-    highlight: "Practical mastery of modular object-oriented software design, reusable data structures, and memory efficiency.",
-  },
-  {
-    id: "coursera-71d6",
-    title: "C++ Programming: Advanced Data Structures & Algorithm Design",
-    issuer: "Coursera",
-    date: "2024",
-    category: "Systems & C/C++",
-    credentialId: "71D61XECPP6R",
-    verificationUrl: "https://www.coursera.org/account/accomplishments/verify/71D61XECPP6R",
-    filePath: "/certificates/Coursera 71D61XECPP6R.pdf",
-    skills: ["Advanced Algorithms", "Graph Theory", "Tree Traversal", "Computational Complexity"],
-    highlight: "Verification of efficient algorithm design, graph traversal, search trees, and writing fast, optimized software.",
-  },
-  {
     id: "liveai-internship",
     title: "LiveAI Fine-tuning Large Language Models (20 h)",
     issuer: "LiveAI",
@@ -860,17 +812,6 @@ export const CERTIFICATIONS: Certification[] = [
     filePath: "/certificates/JAVA CERTIFICATION.pdf",
     skills: ["Java", "Object-Oriented Programming", "Data Structures", "Problem Solving"],
     highlight: "Certified proficiency in core Java programming, object-oriented principles, and algorithmic problem solving.",
-  },
-  {
-    id: "cpp-cert-direct",
-    title: "Advanced C++ Professional Competency",
-    issuer: "Verified Academy",
-    date: "2024",
-    category: "Systems & C/C++",
-    credentialId: "CPP-PROF-2024",
-    filePath: "/certificates/c++_certificate.jpg",
-    skills: ["Modern C++", "Object-Oriented Design", "Memory Safety", "Pointers"],
-    highlight: "Certified proficiency in modern C++ object-oriented architecture and safe system resource management.",
   },
   {
     id: "tantrotsav-tech-fest",

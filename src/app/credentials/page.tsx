@@ -12,7 +12,7 @@ import { withBasePath } from "@/lib/assetPath";
 import { useDialogFocus } from "@/lib/useDialogFocus";
 
 const ALL_LABEL = `All (${CERTIFICATIONS.length})`;
-const CATEGORIES = [ALL_LABEL, "Systems & C/C++", "AI & ML", "Hackathon & Honors", "Software Engineering"];
+const CATEGORIES = [ALL_LABEL, "AI & ML", "Hackathon & Honors", "Software Engineering"];
 
 export default function CredentialsPage() {
   const [activeCategory, setActiveCategory] = useState(ALL_LABEL);
