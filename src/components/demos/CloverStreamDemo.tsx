@@ -37,28 +37,28 @@ export function CloverStreamDemo() {
   };
 
   return (
-    <div className="rounded-2xl border border-white/85 bg-white/60 backdrop-blur-2xl p-6 sm:p-8 shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_10px_30px_-10px_rgba(15,23,42,0.08)] space-y-5 font-sans">
+    <div className="glass rounded-lg p-6 sm:p-8 space-y-5 font-sans">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-zinc-200">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-line/10">
         <div>
           <div className="flex items-center gap-2">
-            <span className="p-1.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200">
+            <span className="p-1.5 rounded-sm bg-success/15 text-success border border-success/25">
               <Database className="w-4 h-4" />
             </span>
-            <h4 className="text-base font-bold font-heading text-zinc-900">
+            <h4 className="text-base font-bold font-display text-fg">
               Clover CRM Live AI Assistant &amp; Audit Simulator
             </h4>
           </div>
-          <p className="text-xs text-zinc-500 mt-0.5 font-mono">
+          <p className="text-xs text-fg-muted mt-0.5 font-mono">
             Row-Level RBAC &middot; Native MySQL Compliance Triggers &middot; Local Qwen 2.5 3B SSE Token Streaming
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
-          <span className="px-2.5 py-1 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-mono font-medium">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="px-2.5 py-1 rounded bg-success/15 text-success border border-success/25 text-xs font-mono font-medium">
             Chunk Latency: &lt; 25 ms
           </span>
-          <span className="px-2.5 py-1 rounded bg-cobalt-50 text-cobalt-700 border border-cobalt-200 text-xs font-mono font-medium">
+          <span className="px-2.5 py-1 rounded bg-accent/15 text-accent border border-accent/25 text-xs font-mono font-medium">
             Triggers: Native Engine
           </span>
         </div>
@@ -66,48 +66,48 @@ export function CloverStreamDemo() {
 
       {/* Tenancy & Pool Status */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs font-mono">
-        <div className="p-3 rounded-lg bg-zinc-50 border border-zinc-200 flex items-center justify-between">
-          <span className="text-zinc-600 flex items-center gap-1.5">
-            <Users className="w-3.5 h-3.5 text-cobalt-600" />
+        <div className="p-3 rounded-sm bg-elevated/80 border border-line/10 flex items-center justify-between">
+          <span className="text-fg-muted flex items-center gap-1.5">
+            <Users className="w-3.5 h-3.5 text-accent" />
             Multi-Tenant Isolation:
           </span>
-          <span className="text-zinc-900 font-bold">{activeOrg}</span>
+          <span className="text-fg font-bold">{activeOrg}</span>
         </div>
-        <div className="p-3 rounded-lg bg-zinc-50 border border-zinc-200 flex items-center justify-between">
-          <span className="text-zinc-600 flex items-center gap-1.5">
-            <ShieldAlert className="w-3.5 h-3.5 text-emerald-600" />
+        <div className="p-3 rounded-sm bg-elevated/80 border border-line/10 flex items-center justify-between">
+          <span className="text-fg-muted flex items-center gap-1.5">
+            <ShieldAlert className="w-3.5 h-3.5 text-success" />
             MySQL Connection Pool:
           </span>
-          <span className="text-emerald-700 font-bold">Healthy (18/20 idle)</span>
+          <span className="text-success font-bold">Healthy (18/20 idle)</span>
         </div>
       </div>
 
       {/* SSE Output Console */}
-      <div className="p-4 rounded-xl bg-zinc-50 border border-zinc-200 font-mono text-xs leading-relaxed space-y-2">
-        <div className="flex items-center justify-between text-zinc-400 text-[11px] pb-1 border-b border-zinc-200">
+      <div className="p-4 rounded-md bg-[#0A0A12] border border-white/10 font-mono text-xs leading-relaxed space-y-2">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-slate-400 text-[11px] pb-1 border-b border-white/10">
           <span>Server-Sent Events (SSE) Stream: /api/v1/leads/synthesize</span>
           <span>Model: Qwen 2.5 3B Instruct</span>
         </div>
 
-        <pre className="text-zinc-800 whitespace-pre-wrap font-mono min-h-[140px] overflow-x-auto">
+        <pre className="text-[#E4E4F0] whitespace-pre-wrap font-mono min-h-[140px] overflow-x-auto">
           {streamText || (
-            <span className="text-zinc-400">
+            <span className="text-slate-400">
               [IDLE] Click &apos;Stream Lead Synthesis&apos; to initiate local token streaming...
             </span>
           )}
-          {isStreaming && <span className="inline-block w-2 h-4 bg-emerald-600 animate-pulse ml-0.5" />}
+          {isStreaming && <span className="inline-block w-2 h-4 bg-emerald-400 animate-pulse ml-0.5" />}
         </pre>
       </div>
 
       {/* Trigger & Action Footer */}
-      <div className="flex items-center justify-between pt-2 border-t border-zinc-200 text-xs font-mono">
-        <span className="text-zinc-500">
+      <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-line/10 text-xs font-mono">
+        <span className="text-fg-muted">
           Immutable audit triggers fire on every SQL modification
         </span>
         <button
           onClick={startStreaming}
           disabled={isStreaming}
-          className="px-4 py-1.5 rounded-md bg-emerald-600 hover:bg-emerald-700 text-white font-medium flex items-center gap-1.5 shadow-xs transition-all cursor-pointer hover:scale-105 active:scale-95 disabled:opacity-50"
+          className="btn btn-primary px-4 py-1.5 rounded-sm font-medium flex items-center gap-1.5"
         >
           <Zap className="w-3.5 h-3.5" />
           <span>{isStreaming ? "Streaming Tokens..." : "Stream Lead Synthesis (SSE)"}</span>

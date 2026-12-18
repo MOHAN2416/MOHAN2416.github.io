@@ -4,6 +4,7 @@ import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import { Sparkles, X, Send, Bot, User, RefreshCw, ArrowRight } from "lucide-react";
 import { askPortfolioAssistant } from "@/lib/assistantClient";
+import { useDialogFocus } from "@/lib/useDialogFocus";
 
 interface Message {
   role: "assistant" | "user";
@@ -40,10 +41,20 @@ export function AiAssistantDrawer({ isOpen, onClose }: AiAssistantDrawerProps) {
   const [inputQuery, setInputQuery] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const drawerRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, isLoading]);
+
+  useDialogFocus({
+    isOpen,
+    containerRef: drawerRef,
+    onClose,
+    initialFocusRef: inputRef,
+    lockScroll: false,
+  });
 
   const handleSendMessage = async (queryText?: string) => {
     const q = (queryText || inputQuery).trim();
@@ -88,27 +99,35 @@ export function AiAssistantDrawer({ isOpen, onClose }: AiAssistantDrawerProps) {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 w-[94vw] sm:w-[460px] max-w-[480px] h-[580px] rounded-2xl border border-white/90 bg-white/75 backdrop-blur-2xl backdrop-saturate-[180%] shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_20px_50px_-10px_rgba(15,23,42,0.18)] flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-5 duration-200 font-sans">
+    <div
+      ref={drawerRef}
+      tabIndex={-1}
+      role="dialog"
+      aria-modal="true"
+      aria-label="Mohan's AI Assistant"
+      className="glass-blur fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 w-[94vw] sm:w-[460px] max-w-[480px] h-[580px] rounded-lg flex flex-col overflow-hidden font-sans"
+    >
       {/* Header */}
-      <div className="flex items-center justify-between px-4 py-3 bg-white/60 backdrop-blur-md border-b border-white/80">
+      <div className="flex items-center justify-between px-4 py-3 bg-elevated/80 border-b border-line/10">
         <div className="flex items-center gap-2.5">
-          <div className="p-1.5 rounded-lg bg-cobalt-50 border border-cobalt-200 text-cobalt-600">
-            <Sparkles className="w-4 h-4" />
+          <div className="p-1.5 rounded-sm bg-accent/15 border border-accent/25 text-accent">
+            <Sparkles className="w-4 h-4" aria-hidden="true" />
           </div>
           <div>
-            <div className="text-xs font-bold text-zinc-900 font-heading flex items-center gap-1.5">
+            <div className="text-xs font-bold text-fg font-display flex items-center gap-1.5">
               <span>Mohan&apos;s AI Assistant</span>
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 pulse-emerald" />
+              <span className="w-1.5 h-1.5 rounded-full bg-success animate-pulse-dot" />
             </div>
-            <div className="text-[11px] text-zinc-500 font-sans">
+            <div className="text-[11px] text-fg-subtle font-sans">
               Portfolio Assistant &middot; 6 Projects &amp; Work
             </div>
           </div>
         </div>
 
         <button
+          type="button"
           onClick={onClose}
-          className="p-1.5 rounded-md hover:bg-zinc-200 text-zinc-500 hover:text-zinc-900 transition-colors cursor-pointer"
+          className="p-1.5 rounded-sm hover:bg-line/[0.08] text-fg-subtle hover:text-fg transition-colors cursor-pointer"
           aria-label="Close assistant"
         >
           <X className="w-4 h-4" />
@@ -116,7 +135,7 @@ export function AiAssistantDrawer({ isOpen, onClose }: AiAssistantDrawerProps) {
       </div>
 
       {/* Messages Feed */}
-      <div className="flex-1 p-4 overflow-y-auto space-y-4 text-xs font-sans bg-[#FAFAFA]">
+      <div className="flex-1 p-4 overflow-y-auto space-y-4 text-xs font-sans bg-base/85">
         {messages.map((msg, idx) => (
           <div
             key={idx}
@@ -124,16 +143,16 @@ export function AiAssistantDrawer({ isOpen, onClose }: AiAssistantDrawerProps) {
               msg.role === "user" ? "items-end" : "items-start"
             }`}
           >
-            <div className="flex items-center gap-1.5 text-[10px] text-zinc-400 font-mono">
+            <div className="flex items-center gap-1.5 text-[10px] text-fg-subtle font-mono">
               {msg.role === "assistant" ? (
                 <>
-                  <Bot className="w-3 h-3 text-cobalt-600" />
+                  <Bot className="w-3 h-3 text-accent" aria-hidden="true" />
                   <span>AI Twin</span>
                   {msg.category && <span>&middot; {msg.category}</span>}
                 </>
               ) : (
                 <>
-                  <User className="w-3 h-3 text-zinc-500" />
+                  <User className="w-3 h-3 text-fg-muted" aria-hidden="true" />
                   <span>You</span>
                 </>
               )}
@@ -141,10 +160,10 @@ export function AiAssistantDrawer({ isOpen, onClose }: AiAssistantDrawerProps) {
             </div>
 
             <div
-              className={`p-3.5 rounded-xl max-w-[90%] leading-relaxed ${
+              className={`p-3.5 rounded-md max-w-[90%] leading-relaxed ${
                 msg.role === "user"
-                  ? "bg-cobalt-600 text-white rounded-tr-none font-medium shadow-xs"
-                  : "bg-white text-zinc-800 border border-zinc-200 rounded-tl-none shadow-xs whitespace-pre-wrap"
+                  ? "bg-accent-solid text-accent-on rounded-tr-none font-medium"
+                  : "bg-elevated text-fg border border-line/10 rounded-tl-none whitespace-pre-wrap"
               }`}
             >
               {msg.text}
@@ -158,10 +177,10 @@ export function AiAssistantDrawer({ isOpen, onClose }: AiAssistantDrawerProps) {
                     key={pSlug}
                     href={`/projects/${pSlug}`}
                     onClick={onClose}
-                    className="px-2.5 py-1 rounded-md bg-cobalt-50 text-cobalt-700 border border-cobalt-200 text-[11px] font-mono flex items-center gap-1 hover:bg-cobalt-100 transition-colors"
+                    className="px-2.5 py-1 rounded-sm bg-accent/15 text-accent border border-accent/25 text-[11px] font-mono flex items-center gap-1 hover:bg-accent/25 transition-colors"
                   >
                     <span>Read {pSlug.toUpperCase()} Case Study</span>
-                    <ArrowRight className="w-3 h-3" />
+                    <ArrowRight className="w-3 h-3" aria-hidden="true" />
                   </Link>
                 ))}
               </div>
@@ -170,15 +189,16 @@ export function AiAssistantDrawer({ isOpen, onClose }: AiAssistantDrawerProps) {
             {/* Suggested Follow-up Questions */}
             {msg.suggestedQuestions && msg.suggestedQuestions.length > 0 && (
               <div className="space-y-1 pt-1.5">
-                <div className="text-[10px] font-mono text-zinc-400 uppercase tracking-wider">
+                <div className="text-[10px] font-mono text-fg-subtle uppercase tracking-wider">
                   Suggested Prompts:
                 </div>
                 <div className="flex flex-wrap gap-1">
                   {msg.suggestedQuestions.map((sq, sqIdx) => (
                     <button
+                      type="button"
                       key={sqIdx}
                       onClick={() => handleSendMessage(sq)}
-                      className="px-2.5 py-1 rounded-md bg-white hover:bg-zinc-100 text-zinc-700 border border-zinc-200 text-[11px] font-sans text-left transition-colors cursor-pointer shadow-xs"
+                      className="px-2.5 py-1 rounded-sm bg-elevated hover:border-accent/40 text-fg-muted hover:text-fg border border-line/10 text-[11px] font-sans text-left transition-colors cursor-pointer"
                     >
                       {sq}
                     </button>
@@ -190,8 +210,8 @@ export function AiAssistantDrawer({ isOpen, onClose }: AiAssistantDrawerProps) {
         ))}
 
         {isLoading && (
-          <div className="flex items-center gap-2 text-xs font-mono text-cobalt-600 p-2">
-            <RefreshCw className="w-3.5 h-3.5 animate-spin" />
+          <div className="flex items-center gap-2 text-xs font-mono text-accent p-2">
+            <RefreshCw className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />
             <span>Finding details from Mohan&apos;s portfolio...</span>
           </div>
         )}
@@ -199,7 +219,7 @@ export function AiAssistantDrawer({ isOpen, onClose }: AiAssistantDrawerProps) {
       </div>
 
       {/* Input Form */}
-      <div className="p-3 bg-white/60 backdrop-blur-md border-t border-white/80">
+      <div className="p-3 bg-elevated/80 border-t border-line/10">
         <form
           onSubmit={(e) => {
             e.preventDefault();
@@ -208,16 +228,19 @@ export function AiAssistantDrawer({ isOpen, onClose }: AiAssistantDrawerProps) {
           className="flex items-center gap-2"
         >
           <input
+            ref={inputRef}
             type="text"
             value={inputQuery}
             onChange={(e) => setInputQuery(e.target.value)}
             placeholder="Ask about Mohan's projects, skills, or experience..."
-            className="flex-1 px-3.5 py-2 rounded-lg bg-zinc-50 border border-zinc-200 text-zinc-900 placeholder-zinc-400 text-xs font-sans focus:outline-none focus:border-cobalt-500 focus:bg-white transition-colors"
+            aria-label="Ask Mohan's AI Assistant"
+            className="flex-1 px-3.5 py-2 rounded-sm bg-base/80 border border-line/10 text-fg placeholder:text-fg-subtle text-xs font-sans focus:outline-none focus:border-accent transition-colors"
           />
           <button
             type="submit"
             disabled={isLoading || !inputQuery.trim()}
-            className="p-2 rounded-lg bg-cobalt-600 hover:bg-cobalt-700 text-white disabled:opacity-40 shadow-xs transition-colors cursor-pointer"
+            aria-label="Send message"
+            className="p-2 rounded-sm bg-accent-solid hover:bg-accent-hover text-accent-on disabled:opacity-40 transition-colors cursor-pointer"
           >
             <Send className="w-4 h-4" />
           </button>

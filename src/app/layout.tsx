@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { GlobalShell } from "@/components/GlobalShell";
 
@@ -14,6 +14,14 @@ const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   display: "swap",
 });
+
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-display",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const themeInitScript = `(function(){try{var t=localStorage.getItem("mms-theme");var theme=t==="light"||t==="dark"?t:"dark";document.documentElement.dataset.theme=theme;document.documentElement.style.colorScheme=theme;}catch(e){}})();`;
 
 export const metadata: Metadata = {
   title: "Mutyala Mohan Surendra | Software & AI Developer",
@@ -49,10 +57,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="bg-[#DCE6F7] text-zinc-900 scroll-smooth">
-      <body
-        className={`${inter.variable} ${jetbrainsMono.variable} antialiased bg-[#DCE6F7] text-slate-800 min-h-screen bg-gradient-to-br from-[#DCE6F7] via-[#E4E9F8] to-[#D8E8F0] overflow-x-hidden`}
-      >
+    <html
+      lang="en"
+      data-theme="dark"
+      suppressHydrationWarning
+      className={`${inter.variable} ${jetbrainsMono.variable} ${spaceGrotesk.variable} scroll-smooth`}
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
+      <body className="font-sans antialiased bg-base text-fg min-h-screen overflow-x-hidden">
         <GlobalShell>{children}</GlobalShell>
       </body>
     </html>

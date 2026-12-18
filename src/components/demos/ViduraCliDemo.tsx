@@ -141,54 +141,54 @@ tests/test_e2e_lifecycle.py ........................................... [100%]
   }, [lines]);
 
   return (
-    <div className="rounded-2xl border border-white/85 bg-white/60 backdrop-blur-2xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_10px_30px_-10px_rgba(15,23,42,0.08)] overflow-hidden font-mono text-xs">
+    <div className="glass rounded-lg overflow-hidden font-mono text-xs">
       {/* Terminal Title Bar */}
-      <div className="flex items-center justify-between px-4 py-3 bg-white/70 backdrop-blur-md border-b border-white/80">
+      <div className="flex items-center justify-between px-4 py-3 bg-[#0E0E18] border-b border-white/10">
         <div className="flex items-center space-x-2">
-          <div className="w-2.5 h-2.5 rounded-full bg-red-400" />
+          <div className="w-2.5 h-2.5 rounded-full bg-rose-400" />
           <div className="w-2.5 h-2.5 rounded-full bg-amber-400" />
           <div className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
-          <span className="ml-2 text-xs text-zinc-600 font-sans font-medium flex items-center gap-1.5">
-            <Terminal className="w-3.5 h-3.5 text-cobalt-600" />
+          <span className="ml-2 text-xs text-slate-300 font-sans font-medium flex items-center gap-1.5">
+            <Terminal className="w-3.5 h-3.5 text-[#A594FF]" />
             vidura-interactive-cli (Python 3.14 &middot; Ollama Gemma 4)
           </span>
         </div>
-        <div className="flex items-center gap-2 text-[11px] text-zinc-500 font-sans">
-          <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 font-mono">
+        <div className="flex items-center gap-2 text-[11px] text-slate-400 font-sans">
+          <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-mono">
             <Shield className="w-3 h-3" /> Permission Gate Active
           </span>
-          <span className="hidden md:inline-flex items-center gap-1 px-2 py-0.5 rounded bg-zinc-100 text-zinc-700 border border-zinc-200 font-mono">
+          <span className="hidden md:inline-flex items-center gap-1 px-2 py-0.5 rounded bg-white/5 text-slate-300 border border-white/10 font-mono">
             <Database className="w-3 h-3" /> 1,433 AST Symbols
           </span>
         </div>
       </div>
 
       {/* Preset Selector Bar */}
-      <div className="flex items-center gap-1.5 p-2 bg-zinc-100/60 border-b border-zinc-200 overflow-x-auto text-[11px] font-sans">
-        <span className="text-zinc-500 text-xs px-2 whitespace-nowrap font-medium">Select Task:</span>
+      <div className="flex items-center gap-1.5 p-2 bg-elevated/80 border-b border-line/10 overflow-x-auto text-[11px] font-sans">
+        <span className="text-fg-subtle text-xs px-2 whitespace-nowrap font-medium">Select Task:</span>
         {DEMO_PRESETS.map((preset) => (
           <button
             key={preset.id}
             onClick={() => handleSelectPreset(preset.id)}
-            className={`px-3 py-1.5 rounded-md transition-all whitespace-nowrap flex items-center gap-1.5 font-medium cursor-pointer ${
+            className={`px-3 py-1.5 rounded-sm transition-all whitespace-nowrap flex items-center gap-1.5 font-medium cursor-pointer ${
               activePreset === preset.id
-                ? "bg-white text-cobalt-700 border border-zinc-300 shadow-xs"
-                : "text-zinc-600 hover:text-zinc-900 hover:bg-white/60 border border-transparent"
+                ? "bg-accent/15 text-accent border border-accent/30"
+                : "text-fg-muted hover:text-fg hover:bg-line/[0.06] border border-transparent"
             }`}
           >
-            <Play className="w-2.5 h-2.5 text-cobalt-600" />
+            <Play className="w-2.5 h-2.5 text-accent" />
             <span>{preset.label}</span>
           </button>
         ))}
       </div>
 
       {/* Terminal Output Area */}
-      <div className="p-4 md:p-5 h-80 md:h-96 overflow-y-auto space-y-2 text-zinc-800 leading-relaxed bg-[#FBFBFC]">
+      <div className="p-4 md:p-5 h-80 md:h-96 overflow-y-auto space-y-2 text-[#E4E4F0] leading-relaxed bg-[#0A0A12]">
         {lines.map((line, idx) => {
           if (line.type === "command") {
             return (
-              <div key={idx} className="text-cobalt-700 font-bold flex items-start gap-2">
-                <span className="text-emerald-700 select-none">mohan@linux:~/vidura$</span>
+              <div key={idx} className="text-[#A594FF] font-bold flex items-start gap-2">
+                <span className="text-emerald-400 select-none">mohan@linux:~/vidura$</span>
                 <span>{line.text.replace("$ ", "")}</span>
               </div>
             );
@@ -197,19 +197,19 @@ tests/test_e2e_lifecycle.py ........................................... [100%]
             return (
               <pre
                 key={idx}
-                className="p-3 my-2 rounded-lg bg-white border border-zinc-200 text-xs overflow-x-auto font-mono text-zinc-800 shadow-xs"
+                className="p-3 my-2 rounded-md bg-[#11111B] border border-white/10 text-xs overflow-x-auto font-mono text-[#E4E4F0]"
               >
                 {line.text.split("\n").map((diffLine, dIdx) => (
                   <div
                     key={dIdx}
                     className={
                       diffLine.startsWith("+")
-                        ? "text-emerald-800 bg-emerald-50 px-1 rounded font-semibold"
+                        ? "text-emerald-300 bg-emerald-500/15 px-1 rounded font-semibold"
                         : diffLine.startsWith("-")
-                        ? "text-red-700 bg-red-50 px-1 rounded font-semibold"
+                        ? "text-rose-300 bg-rose-500/15 px-1 rounded font-semibold"
                         : diffLine.startsWith("@@")
-                        ? "text-cobalt-700 font-bold"
-                        : "text-zinc-600"
+                        ? "text-[#67E8F9] font-bold"
+                        : "text-slate-400"
                     }
                   >
                     {diffLine}
@@ -222,10 +222,10 @@ tests/test_e2e_lifecycle.py ........................................... [100%]
             return (
               <div
                 key={idx}
-                className="p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-900 flex items-center justify-between text-xs font-sans font-medium"
+                className="p-2.5 rounded-md bg-amber-500/15 border border-amber-400/30 text-amber-200 flex items-center justify-between text-xs font-sans font-medium"
               >
                 <div className="flex items-center gap-2">
-                  <AlertCircle className="w-4 h-4 text-amber-600 shrink-0" />
+                  <AlertCircle className="w-4 h-4 text-amber-400 shrink-0" />
                   <span>{line.text}</span>
                 </div>
               </div>
@@ -235,10 +235,10 @@ tests/test_e2e_lifecycle.py ........................................... [100%]
             return (
               <div
                 key={idx}
-                className="p-3 rounded-lg bg-red-50 border border-red-200 text-red-900 text-xs font-mono whitespace-pre-wrap leading-relaxed"
+                className="p-3 rounded-md bg-rose-500/15 border border-rose-400/30 text-rose-200 text-xs font-mono whitespace-pre-wrap leading-relaxed"
               >
                 <div className="flex items-center gap-2 font-bold mb-1">
-                  <Ban className="w-4 h-4 text-red-600" />
+                  <Ban className="w-4 h-4 text-rose-400" />
                   <span>Access Violation Intercepted</span>
                 </div>
                 {line.text}
@@ -247,8 +247,8 @@ tests/test_e2e_lifecycle.py ........................................... [100%]
           }
           if (line.type === "verify") {
             return (
-              <div key={idx} className="text-emerald-700 flex items-start gap-2 text-xs font-medium">
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
+              <div key={idx} className="text-emerald-300 flex items-start gap-2 text-xs font-medium">
+                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
                 <span>{line.text}</span>
               </div>
             );
@@ -257,7 +257,7 @@ tests/test_e2e_lifecycle.py ........................................... [100%]
             return (
               <pre
                 key={idx}
-                className="p-2.5 rounded-lg bg-white border border-zinc-200 text-zinc-800 text-xs whitespace-pre-wrap font-mono shadow-xs"
+                className="p-2.5 rounded-md bg-[#11111B] border border-white/10 text-[#E4E4F0] text-xs whitespace-pre-wrap font-mono"
               >
                 {line.text}
               </pre>
@@ -267,14 +267,14 @@ tests/test_e2e_lifecycle.py ........................................... [100%]
             return (
               <pre
                 key={idx}
-                className="p-3 my-2 rounded-lg bg-zinc-900 text-emerald-400 text-xs font-mono whitespace-pre-wrap shadow-xs"
+                className="p-3 my-2 rounded-md bg-[#06060B] border border-emerald-500/25 text-emerald-400 text-xs font-mono whitespace-pre-wrap"
               >
                 {line.text}
               </pre>
             );
           }
           return (
-            <div key={idx} className="text-zinc-500 text-xs">
+            <div key={idx} className="text-slate-400 text-xs">
               {line.text}
             </div>
           );
@@ -283,32 +283,32 @@ tests/test_e2e_lifecycle.py ........................................... [100%]
       </div>
 
       {/* Terminal Footer */}
-      <div className="p-3 bg-zinc-50 border-t border-zinc-200 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2 text-xs text-zinc-600">
+      <div className="p-3 bg-elevated/80 border-t border-line/10 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-2 text-xs text-fg-muted">
           {waitingForApprove ? (
-            <span className="text-amber-800 font-medium flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse" />
+            <span className="text-warning font-medium flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-warning animate-pulse" />
               Awaiting explicit human `/approve` authorization gate...
             </span>
           ) : isRunningTests ? (
-            <span className="text-cobalt-700 font-medium flex items-center gap-1.5">
+            <span className="text-accent font-medium flex items-center gap-1.5">
               <RefreshCw className="w-3.5 h-3.5 animate-spin" />
               Verifying byte hash & running 456 pytest suite...
             </span>
           ) : testResult ? (
-            <span className="text-emerald-700 flex items-center gap-1.5 font-bold">
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+            <span className="text-success flex items-center gap-1.5 font-bold">
+              <CheckCircle2 className="w-3.5 h-3.5 text-success" />
               {testResult}
             </span>
           ) : (
-            <span className="text-zinc-500">Terminal ready. Click preset to test-drive.</span>
+            <span className="text-fg-subtle">Terminal ready. Click preset to test-drive.</span>
           )}
         </div>
 
         {waitingForApprove && (
           <button
             onClick={handleApprove}
-            className="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs flex items-center gap-2 shadow-xs transition-all cursor-pointer hover:scale-105 active:scale-95"
+            className="btn btn-primary px-4 py-1.5 rounded-sm font-semibold text-xs flex items-center gap-2"
           >
             <Shield className="w-3.5 h-3.5" />
             <span>Click to /approve CodeChangeProposal</span>
