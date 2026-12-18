@@ -2,10 +2,11 @@
 
 import React from "react";
 import Link from "next/link";
-import { CANDIDATE_PROFILE, ENGINEERING_PILLARS, PROJECTS } from "@/lib/data";
-import { ArrowRight, Terminal, Shield, Zap, BarChart3, GitBranch, ExternalLink, Trophy, Cpu } from "lucide-react";
+import { ENGINEERING_PILLARS, PROJECTS } from "@/lib/data";
+import { ArrowRight, Terminal, Shield, Zap, BarChart3, GitBranch, Trophy, Cpu } from "lucide-react";
 import { GlassCard } from "@/components/GlassCard";
-import { motion } from "framer-motion";
+import { Hero } from "@/components/home/Hero";
+import { StatsBand } from "@/components/home/StatsBand";
 
 export default function HomePage() {
   const featuredProjects = PROJECTS.filter((p) =>
@@ -29,85 +30,9 @@ export default function HomePage() {
 
   return (
     <div className="space-y-20 sm:space-y-28 py-10 sm:py-16">
-      {/* 1. HIGH-IMPACT WIDE ARCHITECTURAL HERO */}
-      <section className="relative w-full max-w-[1640px] mx-auto px-5 sm:px-8 lg:px-12">
-        <div className="max-w-5xl space-y-7 pt-4 sm:pt-8">
-          {/* Main Title: Staggered Word-by-Word Motion Reveal */}
-          <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold font-heading text-zinc-900 tracking-tight leading-[1.05]">
-            {CANDIDATE_PROFILE.name.split(" ").map((word, i) => (
-              <motion.span
-                key={i}
-                initial={false}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{
-                  duration: 0.5,
-                  delay: i * 0.09,
-                  ease: [0.16, 1, 0.3, 1],
-                }}
-                className="inline-block mr-3 sm:mr-4"
-              >
-                {word}
-              </motion.span>
-            ))}
-          </h1>
+      <Hero />
 
-          {/* Subtitle with Animated Gradient Shimmer */}
-          <motion.div
-            initial={false}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.28 }}
-          >
-            <h2 className="text-xl sm:text-2xl lg:text-3xl font-mono font-semibold bg-gradient-to-r from-cobalt-600 via-indigo-600 to-cobalt-600 bg-clip-text text-transparent animate-shimmer">
-              {CANDIDATE_PROFILE.headline}
-            </h2>
-          </motion.div>
-
-          {/* Bio Description */}
-          <motion.p
-            initial={false}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.35 }}
-            className="text-lg sm:text-xl text-zinc-600 leading-relaxed font-sans max-w-4xl"
-          >
-            Computer Science student at Amrita Vishwa Vidyapeetham (Chennai). I build practical, reliable software—including offline AI coding helpers, instant face-unlock security for Linux laptops, and lightweight tools that run without expensive cloud servers.
-          </motion.p>
-
-          {/* Action CTAs */}
-          <motion.div
-            initial={false}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, delay: 0.42 }}
-            className="flex flex-wrap items-center gap-3.5 pt-3"
-          >
-            <Link
-              href="/projects"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-cobalt-600 hover:bg-cobalt-700 text-white font-semibold text-sm shadow-[0_4px_14px_-2px_rgba(37,99,235,0.45)] transition-all hover:scale-[1.02] active:scale-[0.98]"
-            >
-              <span>See My Projects</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-
-            <Link
-              href="/playground"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/70 hover:bg-white/90 backdrop-blur-md text-zinc-800 font-mono text-sm border border-white/90 shadow-[inset_0_1px_1px_rgba(255,255,255,0.9),0_2px_8px_-2px_rgba(15,23,42,0.06)] transition-all hover:scale-[1.02] active:scale-[0.98]"
-            >
-              <Terminal className="w-4 h-4 text-cobalt-600" />
-              <span>Try Live Demos</span>
-            </Link>
-
-            <a
-              href={CANDIDATE_PROFILE.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-4.5 py-3 rounded-xl bg-white/70 hover:bg-white/90 backdrop-blur-md text-zinc-600 hover:text-zinc-900 font-mono text-sm border border-white/90 shadow-[inset_0_1px_1px_rgba(255,255,255,0.9),0_2px_8px_-2px_rgba(15,23,42,0.06)] transition-colors"
-            >
-              <GitBranch className="w-4 h-4" />
-              <span>GitHub</span>
-              <ExternalLink className="w-3.5 h-3.5 text-zinc-400" />
-            </a>
-          </motion.div>
-        </div>
-      </section>
+      <StatsBand />
 
       {/* 2. WHAT I BUILD / CORE FOCUS AREAS */}
       <section className="w-full max-w-[1640px] mx-auto px-5 sm:px-8 lg:px-12 space-y-8">

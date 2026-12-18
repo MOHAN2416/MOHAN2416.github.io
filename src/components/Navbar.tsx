@@ -68,8 +68,8 @@ export function Navbar({ onOpenResume, onOpenCommandPalette }: NavbarProps) {
           <div className="w-8 h-8 rounded-sm bg-accent-solid text-accent-on flex items-center justify-center font-mono font-bold text-xs shadow-glow-sm transition-transform group-hover:scale-105 shrink-0">
             MS
           </div>
-          <div className="whitespace-nowrap">
-            <span className="font-semibold text-sm sm:text-base text-fg tracking-tight font-display group-hover:text-accent transition-colors block whitespace-nowrap">
+          <div className="min-w-0">
+            <span className="font-semibold text-sm sm:text-[15px] text-fg tracking-tight font-display group-hover:text-accent transition-colors block truncate">
               Mutyala Mohan Surendra
             </span>
             <span className="text-[11px] text-fg-subtle hidden xl:block font-sans whitespace-nowrap">
@@ -130,7 +130,7 @@ export function Navbar({ onOpenResume, onOpenCommandPalette }: NavbarProps) {
             href={CANDIDATE_PROFILE.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-elevated/70 hover:border-accent/40 text-fg-muted hover:text-fg border border-line/10 transition-colors"
+            className="hidden sm:inline-flex items-center justify-center w-8 h-8 rounded-sm bg-elevated/70 hover:border-accent/40 text-fg-muted hover:text-fg border border-line/10 transition-colors"
             title="GitHub Repository"
             aria-label="GitHub profile"
           >
@@ -141,7 +141,7 @@ export function Navbar({ onOpenResume, onOpenCommandPalette }: NavbarProps) {
 
           <Link
             href="/contact"
-            className="btn btn-primary px-3.5 py-1.5 rounded-sm text-xs font-semibold"
+            className="hidden sm:inline-flex btn btn-primary px-3.5 py-1.5 rounded-sm text-xs font-semibold"
           >
             <span>Contact</span>
             <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -184,7 +184,7 @@ export function Navbar({ onOpenResume, onOpenCommandPalette }: NavbarProps) {
               </Link>
             ))}
           </nav>
-          <div className="pt-2 border-t border-line/10 flex items-center justify-between gap-2">
+          <div className="pt-2 border-t border-line/10 flex flex-wrap items-center justify-between gap-2">
             <button
               type="button"
               onClick={() => {
@@ -207,6 +207,14 @@ export function Navbar({ onOpenResume, onOpenCommandPalette }: NavbarProps) {
               <span>GitHub</span>
               <ExternalLink className="w-3 h-3 text-fg-subtle" aria-hidden="true" />
             </a>
+            <Link
+              href="/contact"
+              onClick={() => setMobileMenuOpen(false)}
+              className="btn btn-primary px-3 py-1.5 rounded-sm text-xs font-semibold"
+            >
+              <span>Contact</span>
+              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </Link>
           </div>
         </div>
       ) : null}
