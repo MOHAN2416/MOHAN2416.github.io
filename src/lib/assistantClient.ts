@@ -32,7 +32,7 @@ const KNOWLEDGE_BASE: KnowledgeMatch[] = [
 * **Automated Safety Checks:** Once approved, it verifies every file and automatically runs all 456 project tests in under 7 seconds to guarantee nothing broke.
 * **Project Scale:** Built with **22,423 lines of code** across 98 Python files.
 
-Try it out in the **Live Demos** on \`/playground\`!`,
+Explore the full architecture and benchmarks in the [VIDURA Case Study](/projects/vidura).`,
       relevantProjects: ["vidura"],
       suggestedQuestions: [
         "How does BLINK's Linux face login work?",

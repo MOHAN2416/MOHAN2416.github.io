@@ -2,7 +2,7 @@
 
 import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, ExternalLink, GitBranch, Terminal } from "lucide-react";
+import { ArrowRight, ExternalLink, GitBranch } from "lucide-react";
 import { CANDIDATE_PROFILE } from "@/lib/data";
 import { Button } from "@/components/ui/Button";
 import { StatusDot } from "@/components/ui/StatusDot";
@@ -54,11 +54,6 @@ export function Hero() {
             <Button href="/projects" variant="primary" size="lg" magnetic>
               <span>See My Projects</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </Button>
-
-            <Button href="/playground" variant="glass" size="lg">
-              <Terminal className="w-4 h-4 text-accent" aria-hidden="true" />
-              <span>Try Live Demos</span>
             </Button>
 
             <Button href={CANDIDATE_PROFILE.github} external variant="ghost" size="lg">

@@ -46,11 +46,6 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/playground" className="hover:text-accent transition-colors">
-                  Live Demos
-                </Link>
-              </li>
-              <li>
                 <Link href="/experience" className="hover:text-accent transition-colors">
                   Experience &amp; Education
                 </Link>
