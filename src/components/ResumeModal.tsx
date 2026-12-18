@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { CANDIDATE_PROFILE, EXPERIENCE_ITEMS, EDUCATION_ITEMS, PROJECTS, SKILL_CATEGORIES } from "@/lib/data";
 import { X, Printer, Copy, Check, FileText, Download } from "lucide-react";
 import { withBasePath } from "@/lib/assetPath";
@@ -12,6 +12,22 @@ interface ResumeModalProps {
 
 export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
   const [copied, setCopied] = useState(false);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onCloseRef.current();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [isOpen]);
 
   if (!isOpen) return null;
 
@@ -62,44 +78,56 @@ ${CANDIDATE_PROFILE.summary}
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 md:p-6 bg-zinc-900/40 backdrop-blur-md overflow-y-auto">
-      <div className="relative w-full max-w-4xl rounded-2xl border border-white/90 bg-white/95 backdrop-blur-2xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh] font-sans">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 md:p-6 bg-black/60 backdrop-blur-md overflow-y-auto print:static print:p-0 print:bg-white"
+      onClick={onClose}
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Curriculum Vitae"
+        onClick={(e) => e.stopPropagation()}
+        className="glass-blur relative w-full max-w-4xl rounded-lg overflow-hidden flex flex-col max-h-[92vh] font-sans print:max-h-none print:border-0 print:shadow-none print:bg-white"
+      >
         {/* Controls Bar */}
-        <div className="flex items-center justify-between px-6 py-3.5 bg-white/70 backdrop-blur-md border-b border-zinc-200/60">
-          <div className="text-xs font-mono text-zinc-700 flex items-center gap-2">
-            <FileText className="w-4 h-4 text-cobalt-600" />
-            <span className="font-semibold">{CANDIDATE_PROFILE.name} — Curriculum Vitae</span>
+        <div className="flex flex-wrap items-center justify-between gap-2 px-6 py-3.5 bg-elevated/85 border-b border-line/10 print:hidden">
+          <div className="text-xs font-mono text-fg-muted flex items-center gap-2">
+            <FileText className="w-4 h-4 text-accent" aria-hidden="true" />
+            <span className="font-semibold text-fg">{CANDIDATE_PROFILE.name} — Curriculum Vitae</span>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <a
               href={withBasePath("/Mutyala_Mohan_Surendra_Resume.pdf")}
               download="Mutyala_Mohan_Surendra_Resume.pdf"
-              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-mono font-medium shadow-xs transition-all cursor-pointer"
+              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-sm bg-base/80 hover:border-accent/40 text-fg text-xs font-mono font-medium border border-line/10 transition-colors cursor-pointer"
             >
-              <Download className="w-3.5 h-3.5" />
+              <Download className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Download Official PDF (/Mutyala_Mohan_Surendra_Resume.pdf)</span>
             </a>
 
             <button
+              type="button"
               onClick={handleCopyMarkdown}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-zinc-100 text-zinc-700 text-xs font-mono border border-zinc-200 shadow-xs transition-all cursor-pointer"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-base/80 hover:border-accent/40 text-fg-muted hover:text-fg text-xs font-mono border border-line/10 transition-colors cursor-pointer"
             >
-              {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5 text-zinc-500" />}
+              {copied ? <Check className="w-3.5 h-3.5 text-success" /> : <Copy className="w-3.5 h-3.5 text-fg-subtle" />}
               <span>{copied ? "Copied!" : "Copy Markdown"}</span>
             </button>
 
             <button
+              type="button"
               onClick={handlePrint}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-cobalt-600 hover:bg-cobalt-700 text-white text-xs font-medium shadow-xs transition-all cursor-pointer"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-accent-solid hover:bg-accent-hover text-accent-on text-xs font-medium transition-colors cursor-pointer"
             >
-              <Printer className="w-3.5 h-3.5" />
+              <Printer className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Print / Save PDF</span>
             </button>
 
             <button
+              type="button"
               onClick={onClose}
-              className="p-1.5 rounded-lg hover:bg-zinc-200 text-zinc-500 hover:text-zinc-900 transition-colors cursor-pointer"
+              className="p-1.5 rounded-sm hover:bg-line/[0.08] text-fg-subtle hover:text-fg transition-colors cursor-pointer"
               aria-label="Close"
             >
               <X className="w-4 h-4" />
@@ -243,11 +271,12 @@ ${CANDIDATE_PROFILE.summary}
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-3 bg-zinc-50 border-t border-zinc-200 flex items-center justify-between text-xs font-mono text-zinc-500">
+        <div className="px-6 py-3 bg-elevated/85 border-t border-line/10 flex items-center justify-between text-xs font-mono text-fg-subtle print:hidden">
           <span>Targeting: Software Engineer, AI Developer, Full-Stack Developer Internships &amp; Roles</span>
           <button
+            type="button"
             onClick={onClose}
-            className="text-zinc-600 hover:text-zinc-900 font-medium cursor-pointer"
+            className="text-fg-muted hover:text-fg font-medium cursor-pointer"
           >
             Close
           </button>

@@ -1,14 +1,15 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import { Sparkles } from "lucide-react";
+import { ThemeProvider } from "./ThemeProvider";
+import { AmbientBackground } from "./AmbientBackground";
 import { Navbar } from "./Navbar";
 import { Footer } from "./Footer";
 import { ResumeModal } from "./ResumeModal";
 import { CommandPalette } from "./CommandPalette";
 import { AiAssistantDrawer } from "./AiAssistantDrawer";
-import { CustomCursor } from "./CustomCursor";
-import { InteractiveBackground } from "./InteractiveBackground";
-import { Sparkles } from "lucide-react";
+import { StatusDot } from "./ui/StatusDot";
 
 export function GlobalShell({ children }: { children: React.ReactNode }) {
   const [resumeModalOpen, setResumeModalOpen] = useState(false);
@@ -28,60 +29,60 @@ export function GlobalShell({ children }: { children: React.ReactNode }) {
   }, []);
 
   return (
-    <div className="relative min-h-screen flex flex-col bg-transparent text-zinc-900 font-sans selection:bg-cobalt-100 selection:text-cobalt-900">
-      {/* 1. Global Custom Cursor (Desktop-Only, Fluid Spring Inertia) */}
-      <CustomCursor />
-
-      {/* 2. Interactive Canvas Matrix & Ambient Mesh Orbs */}
-      <InteractiveBackground />
-
-      {/* 3. Persistent Sticky Navbar */}
-      <Navbar
-        onOpenResume={() => setResumeModalOpen(true)}
-        onOpenCommandPalette={() => setCommandPaletteOpen(true)}
-      />
-
-      {/* 4. Main Page Route Content */}
-      <main className="flex-1">
-        {children}
-      </main>
-
-      {/* 5. Clean Multi-Column Footer */}
-      <Footer />
-
-      {/* 6. Light-Themed Global Command Palette (⌘K) */}
-      <CommandPalette
-        isOpen={commandPaletteOpen}
-        onClose={() => setCommandPaletteOpen(false)}
-        onOpenResume={() => setResumeModalOpen(true)}
-      />
-
-      {/* 7. Floating AI Assistant Drawer */}
-      <AiAssistantDrawer
-        isOpen={aiAssistantOpen}
-        onClose={() => setAiAssistantOpen(false)}
-      />
-
-      {/* 8. Floating Bottom-Right Trigger Pill */}
-      {!aiAssistantOpen && (
-        <button
-          onClick={() => setAiAssistantOpen(true)}
-          className="fixed bottom-5 right-5 z-40 px-4 py-2.5 rounded-full bg-white/50 hover:bg-white/75 backdrop-blur-2xl backdrop-saturate-[180%] text-zinc-900 text-xs font-mono font-medium shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_12px_32px_-4px_rgba(15,23,42,0.12)] flex items-center gap-2.5 transition-all hover:scale-105 active:scale-95 cursor-pointer border-t border-l border-white/95 border-r border-b border-white/50"
-          title="Ask Mohan's AI Assistant"
+    <ThemeProvider>
+      <div className="relative min-h-screen flex flex-col bg-transparent text-fg font-sans">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-sm focus:bg-accent-solid focus:text-accent-on focus:text-xs focus:font-mono focus:shadow-glow"
         >
-          <div className="w-5 h-5 rounded-full bg-cobalt-50 text-cobalt-600 flex items-center justify-center">
-            <Sparkles className="w-3 h-3" />
-          </div>
-          <span className="font-semibold">Ask Mohan&apos;s AI</span>
-          <span className="w-2 h-2 rounded-full bg-emerald-600 pulse-emerald" />
-        </button>
-      )}
+          Skip to main content
+        </a>
 
-      {/* 9. Global Resume Viewer / PDF Export Modal */}
-      <ResumeModal
-        isOpen={resumeModalOpen}
-        onClose={() => setResumeModalOpen(false)}
-      />
-    </div>
+        <AmbientBackground />
+
+        <Navbar
+          onOpenResume={() => setResumeModalOpen(true)}
+          onOpenCommandPalette={() => setCommandPaletteOpen(true)}
+        />
+
+        <main id="main" className="flex-1">
+          {children}
+        </main>
+
+        <Footer />
+
+        <CommandPalette
+          isOpen={commandPaletteOpen}
+          onClose={() => setCommandPaletteOpen(false)}
+          onOpenResume={() => setResumeModalOpen(true)}
+        />
+
+        <AiAssistantDrawer
+          isOpen={aiAssistantOpen}
+          onClose={() => setAiAssistantOpen(false)}
+        />
+
+        {!aiAssistantOpen && (
+          <button
+            type="button"
+            onClick={() => setAiAssistantOpen(true)}
+            className="glass-blur fixed bottom-5 right-5 z-40 px-4 py-2.5 rounded-full text-fg text-xs font-mono font-medium flex items-center gap-2.5 transition-all hover:scale-[1.03] hover:border-accent/40 active:scale-[0.98] cursor-pointer"
+            title="Ask Mohan's AI Assistant"
+            aria-label="Ask Mohan's AI Assistant"
+          >
+            <span className="w-5 h-5 rounded-full bg-accent/15 text-accent flex items-center justify-center">
+              <Sparkles className="w-3 h-3" aria-hidden="true" />
+            </span>
+            <span className="font-semibold">Ask Mohan&apos;s AI</span>
+            <StatusDot />
+          </button>
+        )}
+
+        <ResumeModal
+          isOpen={resumeModalOpen}
+          onClose={() => setResumeModalOpen(false)}
+        />
+      </div>
+    </ThemeProvider>
   );
 }

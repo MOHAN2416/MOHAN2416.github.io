@@ -42,13 +42,30 @@ export function CommandPalette({ isOpen, onClose, onOpenResume }: CommandPalette
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [copiedAction, setCopiedAction] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
 
   useEffect(() => {
-    if (isOpen) {
-      setTimeout(() => inputRef.current?.focus(), 50);
-      setQuery("");
-      setSelectedIndex(0);
-    }
+    if (!isOpen) return;
+    const prevFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const timer = setTimeout(() => inputRef.current?.focus(), 50);
+    setQuery("");
+    setSelectedIndex(0);
+
+    const onWindowKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onCloseRef.current();
+    };
+    window.addEventListener("keydown", onWindowKeyDown);
+
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("keydown", onWindowKeyDown);
+      document.body.style.overflow = prevOverflow;
+      prevFocus?.focus();
+    };
   }, [isOpen]);
 
   const allItems: CommandItem[] = [
@@ -58,7 +75,7 @@ export function CommandPalette({ isOpen, onClose, onOpenResume }: CommandPalette
       category: "Navigation",
       title: "Home",
       subtitle: "Overview, engineering focus areas, and key projects",
-      icon: <Layers className="w-4 h-4 text-cobalt-600" />,
+      icon: <Layers className="w-4 h-4 text-accent" />,
       action: () => router.push("/"),
     },
     {
@@ -66,7 +83,7 @@ export function CommandPalette({ isOpen, onClose, onOpenResume }: CommandPalette
       category: "Navigation",
       title: "All Projects",
       subtitle: "Browse all 6 projects with case studies and code",
-      icon: <Layers className="w-4 h-4 text-cobalt-600" />,
+      icon: <Layers className="w-4 h-4 text-accent" />,
       action: () => router.push("/projects"),
     },
     {
@@ -74,7 +91,7 @@ export function CommandPalette({ isOpen, onClose, onOpenResume }: CommandPalette
       category: "Navigation",
       title: "Live Demos",
       subtitle: "Interactive project simulations running in your browser",
-      icon: <Terminal className="w-4 h-4 text-cobalt-600" />,
+      icon: <Terminal className="w-4 h-4 text-accent" />,
       action: () => router.push("/playground"),
     },
     {
@@ -82,7 +99,7 @@ export function CommandPalette({ isOpen, onClose, onOpenResume }: CommandPalette
       category: "Navigation",
       title: "Experience & Education",
       subtitle: "LiveAI internship, university studies, and national hackathon win",
-      icon: <GraduationCap className="w-4 h-4 text-cobalt-600" />,
+      icon: <GraduationCap className="w-4 h-4 text-accent" />,
       action: () => router.push("/experience"),
     },
     {
@@ -90,7 +107,7 @@ export function CommandPalette({ isOpen, onClose, onOpenResume }: CommandPalette
       category: "Navigation",
       title: "Skills & Certificates",
       subtitle: "Technical skills and verified course certifications",
-      icon: <Award className="w-4 h-4 text-cobalt-600" />,
+      icon: <Award className="w-4 h-4 text-accent" />,
       action: () => router.push("/credentials"),
     },
     {
@@ -98,7 +115,7 @@ export function CommandPalette({ isOpen, onClose, onOpenResume }: CommandPalette
       category: "Navigation",
       title: "Get in Touch",
       subtitle: "Send a message or find direct email and phone info",
-      icon: <Mail className="w-4 h-4 text-cobalt-600" />,
+      icon: <Mail className="w-4 h-4 text-accent" />,
       action: () => router.push("/contact"),
     },
 
@@ -109,7 +126,7 @@ export function CommandPalette({ isOpen, onClose, onOpenResume }: CommandPalette
       title: `${project.title} — Case Study`,
       subtitle: project.tagline,
       badge: project.cardMetrics[0].value,
-      icon: <FileText className="w-4 h-4 text-cobalt-600" />,
+      icon: <FileText className="w-4 h-4 text-accent" />,
       action: () => router.push(`/projects/${project.slug}`),
     })),
 
@@ -120,7 +137,7 @@ export function CommandPalette({ isOpen, onClose, onOpenResume }: CommandPalette
       title: `${project.title} Live Demo`,
       subtitle: `Try ${project.title} right in your browser`,
       badge: project.demoType,
-      icon: <Terminal className="w-4 h-4 text-emerald-600" />,
+      icon: <Terminal className="w-4 h-4 text-success" />,
       action: () => router.push(`/playground?tab=${project.demoType}`),
     })),
 
@@ -131,7 +148,7 @@ export function CommandPalette({ isOpen, onClose, onOpenResume }: CommandPalette
       title: "Download Official Resume (PDF)",
       subtitle: "Direct download of verified CV (/Mutyala_Mohan_Surendra_Resume.pdf)",
       badge: "PDF",
-      icon: <FileText className="w-4 h-4 text-cobalt-600" />,
+      icon: <FileText className="w-4 h-4 text-accent" />,
       action: () => {
         window.open(withBasePath("/Mutyala_Mohan_Surendra_Resume.pdf"), "_blank");
       },
@@ -141,7 +158,7 @@ export function CommandPalette({ isOpen, onClose, onOpenResume }: CommandPalette
       category: "Quick Actions",
       title: "Inspect CV & Print Preview",
       subtitle: "Open in-app resume viewer modal",
-      icon: <FileText className="w-4 h-4 text-zinc-600" />,
+      icon: <FileText className="w-4 h-4 text-fg-muted" />,
       action: () => {
         onClose();
         if (onOpenResume) onOpenResume();
@@ -153,7 +170,7 @@ export function CommandPalette({ isOpen, onClose, onOpenResume }: CommandPalette
       title: "Copy Email Address",
       subtitle: CANDIDATE_PROFILE.email,
       badge: "Copy",
-      icon: <Mail className="w-4 h-4 text-zinc-600" />,
+      icon: <Mail className="w-4 h-4 text-fg-muted" />,
       action: () => {
         navigator.clipboard.writeText(CANDIDATE_PROFILE.email);
         setCopiedAction("Email copied!");
@@ -166,7 +183,7 @@ export function CommandPalette({ isOpen, onClose, onOpenResume }: CommandPalette
       title: "Copy Phone Number",
       subtitle: CANDIDATE_PROFILE.phone,
       badge: "Copy",
-      icon: <Phone className="w-4 h-4 text-zinc-600" />,
+      icon: <Phone className="w-4 h-4 text-fg-muted" />,
       action: () => {
         navigator.clipboard.writeText(CANDIDATE_PROFILE.phone);
         setCopiedAction("Phone copied!");
@@ -178,7 +195,7 @@ export function CommandPalette({ isOpen, onClose, onOpenResume }: CommandPalette
       category: "Quick Actions",
       title: "Open GitHub Profile",
       subtitle: "github.com/MOHAN2416",
-      icon: <ExternalLink className="w-4 h-4 text-zinc-600" />,
+      icon: <ExternalLink className="w-4 h-4 text-fg-muted" />,
       action: () => window.open(CANDIDATE_PROFILE.github, "_blank"),
     },
     {
@@ -186,7 +203,7 @@ export function CommandPalette({ isOpen, onClose, onOpenResume }: CommandPalette
       category: "Quick Actions",
       title: "Open LinkedIn Profile",
       subtitle: "linkedin.com/in/mohan-surendra",
-      icon: <ExternalLink className="w-4 h-4 text-zinc-600" />,
+      icon: <ExternalLink className="w-4 h-4 text-fg-muted" />,
       action: () => window.open(CANDIDATE_PROFILE.linkedin, "_blank"),
     },
   ];
@@ -226,17 +243,20 @@ export function CommandPalette({ isOpen, onClose, onOpenResume }: CommandPalette
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-24 p-4 bg-zinc-900/40 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-24 p-4 bg-black/55 backdrop-blur-sm"
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-2xl rounded-2xl border border-white/90 bg-white/90 backdrop-blur-2xl shadow-2xl overflow-hidden font-sans space-y-0"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Command palette"
+        className="glass-blur relative w-full max-w-2xl rounded-lg overflow-hidden font-sans space-y-0"
         onClick={(e) => e.stopPropagation()}
         onKeyDown={handleKeyDown}
       >
         {/* Search Header */}
-        <div className="flex items-center gap-3 px-4 py-3.5 border-b border-zinc-200/60 bg-white/60 backdrop-blur-md">
-          <Search className="w-5 h-5 text-zinc-400 shrink-0" />
+        <div className="flex items-center gap-3 px-4 py-3.5 border-b border-line/10 bg-elevated/75">
+          <Search className="w-5 h-5 text-fg-subtle shrink-0" aria-hidden="true" />
           <input
             ref={inputRef}
             type="text"
@@ -246,17 +266,20 @@ export function CommandPalette({ isOpen, onClose, onOpenResume }: CommandPalette
               setSelectedIndex(0);
             }}
             placeholder="Search projects, demos, actions, or pages... (Type to filter)"
-            className="w-full bg-transparent text-sm text-zinc-900 placeholder-zinc-400 focus:outline-none font-sans"
+            aria-label="Search commands"
+            className="w-full bg-transparent text-sm text-fg placeholder:text-fg-subtle focus:outline-none font-sans"
           />
           {query ? (
             <button
+              type="button"
               onClick={() => setQuery("")}
-              className="p-1 rounded text-zinc-400 hover:text-zinc-700"
+              aria-label="Clear search"
+              className="p-1 rounded text-fg-subtle hover:text-fg cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
           ) : (
-            <kbd className="hidden sm:inline-block px-2 py-0.5 rounded text-[10px] font-mono bg-white border border-zinc-200 text-zinc-500 shadow-xs">
+            <kbd className="hidden sm:inline-block px-2 py-0.5 rounded text-[10px] font-mono bg-base/80 border border-line/10 text-fg-subtle">
               ESC
             </kbd>
           )}
@@ -264,9 +287,9 @@ export function CommandPalette({ isOpen, onClose, onOpenResume }: CommandPalette
 
         {/* Status Alert if Action Copied */}
         {copiedAction && (
-          <div className="px-4 py-2 bg-emerald-50 border-b border-emerald-200 text-emerald-800 text-xs font-mono flex items-center justify-between">
+          <div className="px-4 py-2 bg-success/10 border-b border-success/20 text-success text-xs font-mono flex items-center justify-between">
             <span className="flex items-center gap-1.5">
-              <Check className="w-3.5 h-3.5 text-emerald-600" />
+              <Check className="w-3.5 h-3.5 text-success" />
               <span>{copiedAction}</span>
             </span>
           </div>
@@ -275,9 +298,9 @@ export function CommandPalette({ isOpen, onClose, onOpenResume }: CommandPalette
         {/* Results List */}
         <div className="max-h-[380px] overflow-y-auto p-2 space-y-1">
           {filteredItems.length === 0 ? (
-            <div className="p-8 text-center text-xs text-zinc-500 space-y-1">
+            <div className="p-8 text-center text-xs text-fg-muted space-y-1">
               <p>No matching commands found for &quot;{query}&quot;</p>
-              <p className="text-[11px] text-zinc-400 font-mono">Try searching for &quot;vidura&quot;, &quot;resume&quot;, &quot;demo&quot;, or &quot;python&quot;</p>
+              <p className="text-[11px] text-fg-subtle font-mono">Try searching for &quot;vidura&quot;, &quot;resume&quot;, &quot;demo&quot;, or &quot;python&quot;</p>
             </div>
           ) : (
             filteredItems.map((item, idx) => {
@@ -292,18 +315,18 @@ export function CommandPalette({ isOpen, onClose, onOpenResume }: CommandPalette
                     }
                   }}
                   onMouseEnter={() => setSelectedIndex(idx)}
-                  className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl cursor-pointer transition-colors text-xs ${
+                  className={`flex items-center justify-between px-3.5 py-2.5 rounded-md cursor-pointer transition-colors text-xs ${
                     isSelected
-                      ? "bg-cobalt-50/80 text-zinc-900 border border-cobalt-200/60"
-                      : "hover:bg-zinc-50 text-zinc-700 border border-transparent"
+                      ? "bg-accent/15 text-fg border border-accent/30"
+                      : "hover:bg-line/[0.05] text-fg-muted border border-transparent"
                   }`}
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <div
-                      className={`p-2 rounded-lg border shrink-0 ${
+                      className={`p-2 rounded-sm border shrink-0 ${
                         isSelected
-                          ? "bg-white border-cobalt-200 text-cobalt-600"
-                          : "bg-zinc-100/70 border-zinc-200 text-zinc-500"
+                          ? "bg-accent/15 border-accent/30 text-accent"
+                          : "bg-elevated/80 border-line/10 text-fg-subtle"
                       }`}
                     >
                       {item.icon}
@@ -311,28 +334,28 @@ export function CommandPalette({ isOpen, onClose, onOpenResume }: CommandPalette
 
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
-                        <span className="font-semibold text-zinc-900 truncate">
+                        <span className="font-semibold text-fg truncate">
                           {item.title}
                         </span>
                         {item.badge && (
-                          <span className="px-1.5 py-0.2 rounded text-[10px] font-mono bg-zinc-100 text-zinc-600 border border-zinc-200 shrink-0">
+                          <span className="px-1.5 py-0.5 rounded text-[10px] font-mono bg-line/[0.06] text-fg-muted border border-line/10 shrink-0">
                             {item.badge}
                           </span>
                         )}
                       </div>
-                      <div className="text-[11px] text-zinc-500 truncate mt-0.5">
+                      <div className="text-[11px] text-fg-subtle truncate mt-0.5">
                         {item.subtitle}
                       </div>
                     </div>
                   </div>
 
                   <div className="flex items-center gap-2 shrink-0 pl-2">
-                    <span className="text-[10px] font-mono text-zinc-400 hidden sm:inline">
+                    <span className="text-[10px] font-mono text-fg-subtle hidden sm:inline">
                       {item.category}
                     </span>
                     <ArrowRight
                       className={`w-3.5 h-3.5 transition-transform ${
-                        isSelected ? "text-cobalt-600 translate-x-0.5" : "text-zinc-300"
+                        isSelected ? "text-accent translate-x-0.5" : "text-fg-subtle/40"
                       }`}
                     />
                   </div>
@@ -343,20 +366,20 @@ export function CommandPalette({ isOpen, onClose, onOpenResume }: CommandPalette
         </div>
 
         {/* Footer Shortcut Bar */}
-        <div className="px-4 py-2.5 bg-white/60 backdrop-blur-md border-t border-zinc-200/60 flex flex-wrap items-center justify-between text-[11px] text-zinc-500 font-mono">
+        <div className="px-4 py-2.5 bg-elevated/75 border-t border-line/10 flex flex-wrap items-center justify-between text-[11px] text-fg-subtle font-mono">
           <div className="flex items-center gap-3">
             <span className="flex items-center gap-1">
-              <kbd className="px-1.5 py-0.5 rounded bg-white border border-zinc-200 text-[10px]">↑↓</kbd>
+              <kbd className="px-1.5 py-0.5 rounded bg-base/80 border border-line/10 text-[10px] text-fg-muted">↑↓</kbd>
               <span>Navigate</span>
             </span>
             <span className="flex items-center gap-1">
-              <kbd className="px-1.5 py-0.5 rounded bg-white border border-zinc-200 text-[10px]">↵</kbd>
+              <kbd className="px-1.5 py-0.5 rounded bg-base/80 border border-line/10 text-[10px] text-fg-muted">↵</kbd>
               <span>Select</span>
             </span>
           </div>
 
-          <div className="flex items-center gap-1.5 text-zinc-600">
-            <Sparkles className="w-3 h-3 text-cobalt-600" />
+          <div className="flex items-center gap-1.5 text-fg-muted">
+            <Sparkles className="w-3 h-3 text-accent" aria-hidden="true" />
             <span>Mutyala Mohan Surendra &middot; Portfolio</span>
           </div>
         </div>

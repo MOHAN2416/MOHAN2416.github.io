@@ -7,24 +7,23 @@ import { GitBranch, Mail, Phone, MapPin, CheckCircle2, ExternalLink } from "luci
 
 export function Footer() {
   return (
-    <footer className="border-t border-white/80 bg-white/35 backdrop-blur-2xl backdrop-saturate-[180%] pt-12 pb-8 text-xs font-sans text-slate-700 shadow-[inset_0_1px_2px_rgba(255,255,255,1),0_-8px_32px_rgba(15,23,42,0.04)]">
-      <div className="w-full max-w-[1640px] mx-auto px-5 sm:px-8 lg:px-12 space-y-10">
-        {/* Multi-Column Links */}
+    <footer className="border-t border-line/10 bg-elevated/75 pt-12 pb-8 text-xs font-sans text-fg-muted">
+      <div className="w-full max-w-container mx-auto px-5 sm:px-8 space-y-10">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           {/* Identity & Bio */}
           <div className="space-y-3 md:col-span-2">
-            <div className="flex items-center gap-2 text-zinc-900 font-bold font-heading text-sm">
-              <div className="w-6 h-6 rounded-lg bg-zinc-900 text-white font-mono text-[11px] flex items-center justify-center font-bold shadow-xs">
+            <div className="flex items-center gap-2.5 text-fg font-bold font-display text-sm">
+              <div className="w-6 h-6 rounded-sm bg-accent-solid text-accent-on font-mono text-[11px] flex items-center justify-center font-bold shadow-glow-sm">
                 MS
               </div>
               <span>{CANDIDATE_PROFILE.name}</span>
             </div>
-            <p className="text-zinc-600 text-xs leading-relaxed max-w-md font-sans">
+            <p className="text-fg-muted text-xs leading-relaxed max-w-md font-sans">
               {CANDIDATE_PROFILE.headline}. Building practical software—offline AI coding helpers, instant Linux face-unlock security, and lightweight tools that run without expensive cloud servers.
             </p>
-            <div className="flex items-center gap-3 pt-1 text-zinc-600">
-              <span className="flex items-center gap-1 font-mono text-xs">
-                <MapPin className="w-3.5 h-3.5 text-zinc-400" />
+            <div className="flex items-center gap-3 pt-1 text-fg-subtle">
+              <span className="flex items-center gap-1.5 font-mono text-xs">
+                <MapPin className="w-3.5 h-3.5 text-fg-subtle" aria-hidden="true" />
                 <span>{CANDIDATE_PROFILE.location}</span>
               </span>
             </div>
@@ -32,37 +31,37 @@ export function Footer() {
 
           {/* Navigation Links */}
           <div className="space-y-2.5">
-            <div className="text-zinc-900 font-semibold font-mono uppercase text-[11px] tracking-wider">
+            <div className="text-fg font-semibold font-mono uppercase text-[11px] tracking-wider">
               Navigation
             </div>
-            <ul className="space-y-2 text-zinc-600">
+            <ul className="space-y-2 text-fg-muted">
               <li>
-                <Link href="/" className="hover:text-cobalt-600 transition-colors">
+                <Link href="/" className="hover:text-accent transition-colors">
                   Home
                 </Link>
               </li>
               <li>
-                <Link href="/projects" className="hover:text-cobalt-600 transition-colors">
+                <Link href="/projects" className="hover:text-accent transition-colors">
                   Projects (6 Systems)
                 </Link>
               </li>
               <li>
-                <Link href="/playground" className="hover:text-cobalt-600 transition-colors">
+                <Link href="/playground" className="hover:text-accent transition-colors">
                   Live Demos
                 </Link>
               </li>
               <li>
-                <Link href="/experience" className="hover:text-cobalt-600 transition-colors">
+                <Link href="/experience" className="hover:text-accent transition-colors">
                   Experience &amp; Education
                 </Link>
               </li>
               <li>
-                <Link href="/credentials" className="hover:text-cobalt-600 transition-colors">
+                <Link href="/credentials" className="hover:text-accent transition-colors">
                   Skills &amp; Certificates
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="hover:text-cobalt-600 transition-colors">
+                <Link href="/contact" className="hover:text-accent transition-colors">
                   Contact
                 </Link>
               </li>
@@ -71,25 +70,25 @@ export function Footer() {
 
           {/* Connect & GitHub */}
           <div className="space-y-2.5">
-            <div className="text-zinc-900 font-semibold font-mono uppercase text-[11px] tracking-wider">
+            <div className="text-fg font-semibold font-mono uppercase text-[11px] tracking-wider">
               Direct Connect
             </div>
-            <ul className="space-y-2 text-zinc-600 font-mono text-xs">
+            <ul className="space-y-2 text-fg-muted font-mono text-xs">
               <li>
                 <a
                   href={`mailto:${CANDIDATE_PROFILE.email}`}
-                  className="hover:text-cobalt-600 transition-colors flex items-center gap-1.5"
+                  className="hover:text-accent transition-colors flex items-center gap-1.5"
                 >
-                  <Mail className="w-3.5 h-3.5 text-zinc-400" />
+                  <Mail className="w-3.5 h-3.5 text-fg-subtle shrink-0" aria-hidden="true" />
                   <span className="truncate">{CANDIDATE_PROFILE.email}</span>
                 </a>
               </li>
               <li>
                 <a
                   href={`tel:${CANDIDATE_PROFILE.phone}`}
-                  className="hover:text-cobalt-600 transition-colors flex items-center gap-1.5"
+                  className="hover:text-accent transition-colors flex items-center gap-1.5"
                 >
-                  <Phone className="w-3.5 h-3.5 text-zinc-400" />
+                  <Phone className="w-3.5 h-3.5 text-fg-subtle shrink-0" aria-hidden="true" />
                   <span>{CANDIDATE_PROFILE.phone}</span>
                 </a>
               </li>
@@ -98,9 +97,9 @@ export function Footer() {
                   href={CANDIDATE_PROFILE.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-zinc-900 transition-colors flex items-center gap-1.5"
+                  className="hover:text-fg transition-colors flex items-center gap-1.5"
                 >
-                  <GitBranch className="w-3.5 h-3.5 text-zinc-400" />
+                  <GitBranch className="w-3.5 h-3.5 text-fg-subtle shrink-0" aria-hidden="true" />
                   <span>github.com/MOHAN2416</span>
                 </a>
               </li>
@@ -109,16 +108,16 @@ export function Footer() {
                   href={CANDIDATE_PROFILE.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-cobalt-600 transition-colors flex items-center gap-1.5"
+                  className="hover:text-accent transition-colors flex items-center gap-1.5"
                 >
-                  <ExternalLink className="w-3.5 h-3.5 text-zinc-400" />
+                  <ExternalLink className="w-3.5 h-3.5 text-fg-subtle shrink-0" aria-hidden="true" />
                   <span>linkedin.com/in/mohan-surendra</span>
                 </a>
               </li>
               <li>
                 <Link
                   href="/contact"
-                  className="inline-block mt-1 text-cobalt-600 font-sans font-semibold hover:underline"
+                  className="inline-block mt-1 text-accent font-sans font-semibold hover:underline"
                 >
                   Send a Message &rarr;
                 </Link>
@@ -127,13 +126,12 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Bottom Metadata & Vercel indicator */}
-        <div className="pt-6 border-t border-zinc-200/60 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-zinc-500">
+        <div className="pt-6 border-t border-line/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-fg-subtle">
           <div>
             &copy; {new Date().getFullYear()} Mutyala Mohan Surendra. Built with Next.js and Tailwind CSS.
           </div>
           <div className="flex items-center gap-2 font-mono">
-            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+            <CheckCircle2 className="w-3.5 h-3.5 text-success" aria-hidden="true" />
             <span>Tested &amp; Verified Across All Browsers</span>
           </div>
         </div>
