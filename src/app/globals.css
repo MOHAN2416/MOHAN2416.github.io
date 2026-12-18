@@ -269,28 +269,6 @@
   }
 }
 
-/* Temporary legacy helpers — removed once Stages 2 & 6 migrate all usages */
-@keyframes light-pulse {
-  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(5, 150, 105, 0.4); }
-  70% { transform: scale(1); box-shadow: 0 0 0 5px rgba(5, 150, 105, 0); }
-  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(5, 150, 105, 0); }
-}
-
-.pulse-emerald {
-  animation: light-pulse 2s infinite;
-}
-
-@keyframes text-shimmer {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
-
-.animate-shimmer {
-  background-size: 200% auto;
-  animation: text-shimmer 6s ease-in-out infinite;
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

@@ -39,17 +39,6 @@ export default {
         success: token("--success"),
         warning: token("--warning"),
         danger: token("--danger"),
-        // Legacy palette: only while older light-theme components are being
-        // migrated stage by stage. Removed once no component references it.
-        cobalt: {
-          50: "#EFF6FF",
-          100: "#DBEAFE",
-          200: "#BFDBFE",
-          500: "#3B82F6",
-          600: "#2563EB",
-          700: "#1D4ED8",
-          DEFAULT: "#2563EB",
-        },
       },
       fontFamily: {
         sans: [

@@ -142,13 +142,13 @@ ${CANDIDATE_PROFILE.summary}
             <h1 className="text-2xl sm:text-3xl font-bold font-heading text-zinc-900 tracking-tight">
               {CANDIDATE_PROFILE.name}
             </h1>
-            <div className="text-sm font-semibold text-cobalt-600 font-mono">
+            <div className="text-sm font-semibold text-[#2563EB] font-mono">
               {CANDIDATE_PROFILE.headline}
             </div>
             <div className="flex flex-wrap items-center gap-3 text-xs text-zinc-500 font-mono pt-1">
               <span>{CANDIDATE_PROFILE.location}</span>
               <span>&bull;</span>
-              <a href={`mailto:${CANDIDATE_PROFILE.email}`} className="text-cobalt-600 hover:underline">
+              <a href={`mailto:${CANDIDATE_PROFILE.email}`} className="text-[#2563EB] hover:underline">
                 {CANDIDATE_PROFILE.email}
               </a>
               <span>&bull;</span>
@@ -167,7 +167,7 @@ ${CANDIDATE_PROFILE.summary}
 
           {/* Executive Summary */}
           <div className="space-y-1.5">
-            <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-cobalt-700">
+            <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-[#1D4ED8]">
               Executive Profile
             </h2>
             <p className="text-zinc-700 text-xs sm:text-sm leading-relaxed">
@@ -177,7 +177,7 @@ ${CANDIDATE_PROFILE.summary}
 
           {/* Professional Experience */}
           <div className="space-y-3">
-            <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-cobalt-700">
+            <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-[#1D4ED8]">
               Professional Experience
             </h2>
             {EXPERIENCE_ITEMS.map((item, idx) => (
@@ -197,7 +197,7 @@ ${CANDIDATE_PROFILE.summary}
 
           {/* Education */}
           <div className="space-y-3">
-            <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-cobalt-700">
+            <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-[#1D4ED8]">
               Education
             </h2>
             {EDUCATION_ITEMS.map((edu, idx) => (
@@ -220,7 +220,7 @@ ${CANDIDATE_PROFILE.summary}
 
           {/* Honors & Hackathon */}
           <div className="space-y-1.5">
-            <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-cobalt-700">
+            <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-[#1D4ED8]">
               Honors & National Awards
             </h2>
             <div className="p-3.5 rounded-lg bg-amber-50/70 border border-amber-200 text-xs text-zinc-800 space-y-1">
@@ -235,7 +235,7 @@ ${CANDIDATE_PROFILE.summary}
 
           {/* Flagship Projects Highlights */}
           <div className="space-y-2.5">
-            <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-cobalt-700">
+            <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-[#1D4ED8]">
               Key Projects
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs font-mono">
@@ -245,7 +245,7 @@ ${CANDIDATE_PROFILE.summary}
                     <span className="font-bold text-zinc-900">{p.title}</span>
                     <span className="text-[10px] text-emerald-700 font-semibold">{p.testsCount}</span>
                   </div>
-                  <div className="text-[11px] text-cobalt-600">{p.tagline}</div>
+                  <div className="text-[11px] text-[#2563EB]">{p.tagline}</div>
                   <div className="text-[10px] text-zinc-500 pt-1">
                     Tech: {p.techStack.slice(0, 4).join(", ")}
                   </div>
@@ -256,7 +256,7 @@ ${CANDIDATE_PROFILE.summary}
 
           {/* Technical Skills Matrix */}
           <div className="space-y-2">
-            <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-cobalt-700">
+            <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-[#1D4ED8]">
               Technical Skills Matrix
             </h2>
             <div className="space-y-1.5 text-xs font-mono">

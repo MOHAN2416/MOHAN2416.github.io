@@ -93,36 +93,36 @@ export function NanoCoderDemo() {
   const currentGeneratedTokens = activePreset.tokens.slice(0, generatedCount);
 
   return (
-    <div className="rounded-2xl border border-white/85 bg-white/60 backdrop-blur-2xl p-6 sm:p-8 shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_10px_30px_-10px_rgba(15,23,42,0.08)] space-y-5 font-sans">
+    <div className="glass rounded-lg p-6 sm:p-8 space-y-5 font-sans">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-zinc-200">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-line/10">
         <div>
           <div className="flex items-center gap-2">
-            <span className="p-1.5 rounded-lg bg-purple-50 text-purple-700 border border-purple-200">
+            <span className="p-1.5 rounded-sm bg-accent/15 text-accent border border-accent/25">
               <Cpu className="w-4 h-4" />
             </span>
-            <h4 className="text-base font-bold font-heading text-zinc-900">
+            <h4 className="text-base font-bold font-display text-fg">
               NanoCoder 12.29M AI Model Code Generation Lab
             </h4>
           </div>
-          <p className="text-xs text-zinc-500 mt-0.5 font-mono">
+          <p className="text-xs text-fg-muted mt-0.5 font-mono">
             PyTorch from scratch &middot; 6 Layers &middot; 6 Heads &middot; bfloat16 FlashAttention &middot; Custom 4k BPE
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
-          <span className="px-2.5 py-1 rounded bg-purple-50 text-purple-700 border border-purple-200 text-xs font-mono font-medium">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="px-2.5 py-1 rounded bg-accent/15 text-accent border border-accent/25 text-xs font-mono font-medium">
             21.48 ms/tok (46.6 tok/s CPU)
           </span>
-          <span className="px-2.5 py-1 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-mono font-medium">
+          <span className="px-2.5 py-1 rounded bg-success/15 text-success border border-success/25 text-xs font-mono font-medium">
             Loss: 8.37 &rarr; 2.07
           </span>
         </div>
       </div>
 
       {/* Preset Selector */}
-      <div className="flex items-center gap-2 text-xs font-sans">
-        <span className="text-zinc-500 font-medium">Corpus Prompt:</span>
+      <div className="flex flex-wrap items-center gap-2 text-xs font-sans">
+        <span className="text-fg-subtle font-medium">Corpus Prompt:</span>
         {PROMPT_PRESETS.map((p) => (
           <button
             key={p.id}
@@ -130,10 +130,10 @@ export function NanoCoderDemo() {
               setActivePreset(p);
               setGeneratedCount(0);
             }}
-            className={`px-3 py-1.5 rounded-md border text-xs font-mono font-medium transition-colors cursor-pointer ${
+            className={`px-3 py-1.5 rounded-sm border text-xs font-mono font-medium transition-colors cursor-pointer ${
               activePreset.id === p.id
-                ? "bg-zinc-900 text-white border-zinc-900 shadow-xs"
-                : "bg-white text-zinc-600 border-zinc-200 hover:bg-zinc-50"
+                ? "bg-accent-solid text-accent-on border-accent-solid shadow-glow-sm"
+                : "bg-elevated/80 text-fg-muted border-line/10 hover:text-fg"
             }`}
           >
             {p.name}
@@ -142,25 +142,25 @@ export function NanoCoderDemo() {
       </div>
 
       {/* Token Generation Box */}
-      <div className="p-4 rounded-xl bg-zinc-50 border border-zinc-200 font-mono text-xs leading-relaxed space-y-3">
-        <div className="flex items-center justify-between text-zinc-500 text-[11px] pb-2 border-b border-zinc-200">
+      <div className="p-4 rounded-md bg-[#0A0A12] border border-white/10 font-mono text-xs leading-relaxed space-y-3">
+        <div className="flex items-center justify-between text-slate-400 text-[11px] pb-2 border-b border-white/10">
           <span>Prompt Context (256 window)</span>
           <span>
             Tokens generated: {generatedCount} / {activePreset.tokens.length}
           </span>
         </div>
 
-        <pre className="text-zinc-700 overflow-x-auto whitespace-pre-wrap font-mono min-h-[140px]">
-          <span className="text-zinc-500">{activePreset.prompt}</span>
-          <span className="text-purple-700 font-bold">
+        <pre className="text-[#E4E4F0] overflow-x-auto whitespace-pre-wrap font-mono min-h-[140px]">
+          <span className="text-slate-400">{activePreset.prompt}</span>
+          <span className="text-[#A594FF] font-bold">
             {currentGeneratedTokens.map((t) => t.text).join("")}
           </span>
-          {isGenerating && <span className="inline-block w-2 h-4 bg-purple-600 animate-pulse ml-0.5" />}
+          {isGenerating && <span className="inline-block w-2 h-4 bg-[#A594FF] animate-pulse ml-0.5" />}
         </pre>
 
         {generatedCount === activePreset.tokens.length && (
-          <div className="p-2.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs flex items-center gap-2 font-mono">
-            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+          <div className="p-2.5 rounded-sm bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs flex items-center gap-2 font-mono">
+            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
             <span>{activePreset.validityCheck}</span>
           </div>
         )}
@@ -168,7 +168,7 @@ export function NanoCoderDemo() {
 
       {/* Token Inspector */}
       <div className="space-y-1.5">
-        <div className="text-[11px] font-mono text-zinc-500 flex items-center justify-between">
+        <div className="text-[11px] font-mono text-fg-subtle flex flex-wrap items-center justify-between gap-2">
           <span>Top-K Sampling (K=40, Temp=0.7)</span>
           <span>FlashAttention bfloat16: ACTIVE</span>
         </div>
@@ -176,29 +176,29 @@ export function NanoCoderDemo() {
           {activePreset.tokens.slice(0, 6).map((tok, idx) => (
             <div
               key={idx}
-              className={`p-2 rounded-lg border ${
+              className={`p-2 rounded-sm border ${
                 idx < generatedCount
-                  ? "bg-purple-50 border-purple-200 text-purple-900 font-semibold"
-                  : "bg-white border-zinc-200 text-zinc-400"
+                  ? "bg-accent/15 border-accent/35 text-fg font-semibold"
+                  : "bg-elevated/80 border-line/10 text-fg-subtle"
               }`}
             >
               <div className="truncate">{tok.text.trim() || "\\n"}</div>
-              <div className="text-zinc-400">ID: {tok.id}</div>
-              <div className="text-emerald-700">P: {(tok.prob * 100).toFixed(1)}%</div>
+              <div className="text-fg-subtle">ID: {tok.id}</div>
+              <div className="text-success">P: {(tok.prob * 100).toFixed(1)}%</div>
             </div>
           ))}
         </div>
       </div>
 
       {/* Footer */}
-      <div className="flex items-center justify-between pt-2 border-t border-zinc-200 text-xs font-mono">
-        <span className="text-zinc-500">
+      <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-line/10 text-xs font-mono">
+        <span className="text-fg-muted">
           Zero high-level wrappers &middot; Pure PyTorch F.scaled_dot_product_attention
         </span>
         <button
           onClick={startGeneration}
           disabled={isGenerating}
-          className="px-4 py-1.5 rounded-md bg-purple-600 hover:bg-purple-700 text-white font-medium flex items-center gap-1.5 shadow-xs transition-all cursor-pointer hover:scale-105 active:scale-95 disabled:opacity-50"
+          className="btn btn-primary px-4 py-1.5 rounded-sm font-medium flex items-center gap-1.5"
         >
           <Play className="w-3.5 h-3.5" />
           <span>{isGenerating ? "Synthesizing Tokens..." : "Generate Autoregressively"}</span>

@@ -76,33 +76,33 @@ export function BlinkHudDemo() {
   };
 
   return (
-    <div className="rounded-2xl border border-white/85 bg-white/60 backdrop-blur-2xl p-6 sm:p-8 shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_10px_30px_-10px_rgba(15,23,42,0.08)] space-y-6 font-sans">
+    <div className="glass rounded-lg p-6 sm:p-8 space-y-6 font-sans">
       {/* Sensor Status Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-zinc-200">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-line/10">
         <div>
           <div className="flex items-center gap-2">
-            <span className="p-1.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200">
+            <span className="p-1.5 rounded-sm bg-success/15 text-success border border-success/25">
               <Eye className="w-4 h-4" />
             </span>
-            <h4 className="text-base font-bold font-heading text-zinc-900">
+            <h4 className="text-base font-bold font-display text-fg">
               BLINK Linux Face Login &amp; Fake-Face Defense Simulator
             </h4>
           </div>
-          <p className="text-xs text-zinc-500 mt-0.5 font-mono">
+          <p className="text-xs text-fg-muted mt-0.5 font-mono">
             Native C-PAM (<code>pam_blink.so</code>) &middot; Ubuntu 26.04 LTS &middot; GDM &amp; sudo
           </p>
         </div>
 
-        <div className="flex items-center gap-3 bg-zinc-50 p-2.5 rounded-lg border border-zinc-200 text-xs">
-          <Camera className={`w-4 h-4 ${isIrActive ? "text-amber-600" : "text-emerald-600"}`} />
+        <div className="flex items-center gap-3 bg-elevated/80 p-2.5 rounded-sm border border-line/10 text-xs">
+          <Camera className={`w-4 h-4 ${isIrActive ? "text-warning" : "text-success"}`} />
           <div>
-            <div className="text-[10px] text-zinc-400 uppercase tracking-wider font-mono">Active Device</div>
-            <div className={`font-mono font-bold ${isIrActive ? "text-amber-700" : "text-emerald-700"}`}>
+            <div className="text-[10px] text-fg-subtle uppercase tracking-wider font-mono">Active Device</div>
+            <div className={`font-mono font-bold ${isIrActive ? "text-warning" : "text-success"}`}>
               {activeDevice}
             </div>
           </div>
           {isIrActive && (
-            <span className="text-[10px] px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-mono font-medium animate-pulse">
+            <span className="text-[10px] px-2 py-0.5 rounded bg-warning/15 text-warning border border-warning/25 font-mono font-medium animate-pulse">
               IR Active
             </span>
           )}
@@ -110,90 +110,90 @@ export function BlinkHudDemo() {
       </div>
 
       {/* Ambient Luminance Slider */}
-      <div className="bg-zinc-50 p-4 rounded-xl border border-zinc-200 space-y-2">
-        <div className="flex items-center justify-between text-xs font-mono">
-          <span className="text-zinc-700 font-semibold flex items-center gap-1.5">
-            <Sun className="w-3.5 h-3.5 text-amber-600" />
-            Ambient Luminance: <strong className="text-cobalt-600">{luminance} lux</strong>
+      <div className="bg-elevated/80 p-4 rounded-md border border-line/10 space-y-2">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+          <span className="text-fg font-semibold flex items-center gap-1.5">
+            <Sun className="w-3.5 h-3.5 text-warning" />
+            Ambient Luminance: <strong className="text-accent">{luminance} lux</strong>
           </span>
-          <span className="text-zinc-500 text-[11px]">
+          <span className="text-fg-subtle text-[11px]">
             Threshold: &lt;35 lux triggers automatic IR camera failover
           </span>
         </div>
         <div className="flex items-center gap-3">
-          <Moon className="w-4 h-4 text-zinc-400" />
+          <Moon className="w-4 h-4 text-fg-subtle" />
           <input
             type="range"
             min="0"
             max="100"
             value={luminance}
             onChange={(e) => setLuminance(parseInt(e.target.value))}
-            className="w-full accent-cobalt-600 h-1.5 bg-zinc-200 rounded-lg cursor-pointer"
+            className="w-full accent-accent-solid h-1.5 bg-line/15 rounded-lg cursor-pointer"
           />
-          <Sun className="w-4 h-4 text-amber-500" />
+          <Sun className="w-4 h-4 text-warning" />
         </div>
       </div>
 
       {/* Visual Reticle & Latency Breakdown */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
         {/* Reticle */}
-        <div className="lg:col-span-5 flex flex-col items-center justify-center p-6 rounded-xl bg-zinc-50 border border-zinc-200 relative overflow-hidden">
-          <div className="relative w-40 h-40 rounded-full border-2 border-dashed border-zinc-300 flex items-center justify-center">
+        <div className="lg:col-span-5 flex flex-col items-center justify-center p-6 rounded-md bg-[#0A0A12] border border-white/10 relative overflow-hidden">
+          <div className="relative w-40 h-40 rounded-full border-2 border-dashed border-white/20 flex items-center justify-center">
             {isAuthenticating && (
-              <div className="absolute inset-0 rounded-full border-2 border-cobalt-600 border-t-transparent animate-spin" />
+              <div className="absolute inset-0 rounded-full border-2 border-accent border-t-transparent animate-spin" />
             )}
             <div
               className={`w-28 h-28 rounded-full border ${
                 authOutcome === "success"
-                  ? "border-emerald-500 bg-emerald-50"
+                  ? "border-emerald-400 bg-emerald-500/15"
                   : isIrActive
-                  ? "border-amber-400 bg-amber-50"
-                  : "border-zinc-300 bg-white"
-              } flex flex-col items-center justify-center transition-all duration-200 shadow-xs`}
+                  ? "border-amber-400 bg-amber-500/15"
+                  : "border-white/20 bg-white/5"
+              } flex flex-col items-center justify-center transition-all duration-200`}
             >
               <Eye
                 className={`w-10 h-10 transition-all ${
                   authOutcome === "success"
-                    ? "text-emerald-600 scale-110"
+                    ? "text-emerald-400 scale-110"
                     : isAuthenticating
-                    ? "text-cobalt-600 scale-105 animate-pulse"
+                    ? "text-accent scale-105 animate-pulse"
                     : isIrActive
-                    ? "text-amber-600"
-                    : "text-zinc-400"
+                    ? "text-amber-400"
+                    : "text-slate-400"
                 }`}
               />
-              <span className="text-[10px] font-mono text-zinc-500 mt-1 font-semibold">
+              <span className="text-[10px] font-mono text-slate-300 mt-1 font-semibold">
                 {isAuthenticating ? "SCANNING" : authOutcome === "success" ? "MATCHED" : "READY"}
               </span>
             </div>
           </div>
 
           <div className="mt-4 text-center font-mono text-xs">
-            <div className="text-zinc-600 font-semibold">$ sudo apt update</div>
+            <div className="text-slate-300 font-semibold">$ sudo apt update</div>
             {isAuthenticating ? (
-              <div className="text-cobalt-600 mt-1 flex items-center justify-center gap-1.5 animate-pulse font-medium">
+              <div className="text-accent mt-1 flex items-center justify-center gap-1.5 animate-pulse font-medium">
                 <RefreshCw className="w-3 h-3 animate-spin" />
                 pam_authenticate: probing /run/blink.sock...
               </div>
             ) : authOutcome === "success" ? (
-              <div className="text-emerald-700 mt-1 font-bold flex items-center justify-center gap-1">
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+              <div className="text-emerald-400 mt-1 font-bold flex items-center justify-center gap-1">
+                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
                 [PAM_SUCCESS] Sudo Authorized in {totalTime}ms
               </div>
             ) : authOutcome === "fallback" ? (
-              <div className="text-amber-800 mt-1 font-semibold flex items-center justify-center gap-1">
-                <AlertTriangle className="w-3.5 h-3.5 text-amber-600" />
+              <div className="text-amber-300 mt-1 font-semibold flex items-center justify-center gap-1">
+                <AlertTriangle className="w-3.5 h-3.5 text-amber-400" />
                 Daemon offline &rarr; Password fallback ({totalTime}ms)
               </div>
             ) : (
-              <div className="text-zinc-400 mt-1">Awaiting sudo prompt trigger</div>
+              <div className="text-slate-400 mt-1">Awaiting sudo prompt trigger</div>
             )}
           </div>
         </div>
 
         {/* Stage Latency Breakdown */}
         <div className="lg:col-span-7 space-y-2.5">
-          <div className="flex items-center justify-between text-xs font-mono text-zinc-500 font-semibold uppercase">
+          <div className="flex items-center justify-between text-xs font-mono text-fg-subtle font-semibold uppercase">
             <span>Hardware Pipeline Stages</span>
             <span>Latency</span>
           </div>
@@ -202,30 +202,30 @@ export function BlinkHudDemo() {
             {stages.map((stage, idx) => (
               <div
                 key={idx}
-                className={`p-2.5 rounded-lg border text-xs transition-all ${
+                className={`p-2.5 rounded-sm border text-xs transition-all ${
                   stage.status === "running"
-                    ? "bg-cobalt-50 border-cobalt-300 text-cobalt-900"
+                    ? "bg-accent/15 border-accent/35 text-fg"
                     : stage.status === "passed"
-                    ? "bg-emerald-50/70 border-emerald-300 text-emerald-900"
-                    : "bg-white border-zinc-200 text-zinc-600"
+                    ? "bg-success/10 border-success/30 text-fg"
+                    : "bg-elevated/80 border-line/10 text-fg-muted"
                 }`}
               >
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     {stage.status === "passed" ? (
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-success shrink-0" />
                     ) : stage.status === "running" ? (
-                      <RefreshCw className="w-3.5 h-3.5 text-cobalt-600 animate-spin shrink-0" />
+                      <RefreshCw className="w-3.5 h-3.5 text-accent animate-spin shrink-0" />
                     ) : (
-                      <div className="w-3.5 h-3.5 rounded-full border border-zinc-300 shrink-0" />
+                      <div className="w-3.5 h-3.5 rounded-full border border-line/20 shrink-0" />
                     )}
-                    <span className="font-semibold text-zinc-800">{stage.name}</span>
+                    <span className="font-semibold text-fg">{stage.name}</span>
                   </div>
                   <span className="font-mono font-bold">
                     {stage.measuredMs ? `~${stage.measuredMs} ms` : `~${stage.expectedMs} ms`}
                   </span>
                 </div>
-                <div className="text-[11px] text-zinc-500 ml-5 mt-0.5">{stage.details}</div>
+                <div className="text-[11px] text-fg-subtle ml-5 mt-0.5">{stage.details}</div>
               </div>
             ))}
           </div>
@@ -233,22 +233,22 @@ export function BlinkHudDemo() {
       </div>
 
       {/* Action Buttons */}
-      <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-zinc-200">
-        <span className="text-xs text-zinc-500">
+      <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-line/10">
+        <span className="text-xs text-fg-muted">
           Click button to run live Linux PAM authentication or simulate offline daemon:
         </span>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             onClick={() => runAuthentication(true)}
             disabled={isAuthenticating}
-            className="px-3 py-1.5 rounded-lg bg-zinc-100 hover:bg-zinc-200 text-zinc-700 text-xs font-mono border border-zinc-300 transition-all cursor-pointer disabled:opacity-50"
+            className="btn btn-glass px-3 py-1.5 rounded-sm text-xs font-mono"
           >
             Simulate Daemon Offline (&lt;15ms fallback)
           </button>
           <button
             onClick={() => runAuthentication(false)}
             disabled={isAuthenticating}
-            className="px-4 py-1.5 rounded-lg bg-cobalt-600 hover:bg-cobalt-700 text-white text-xs font-semibold flex items-center gap-1.5 shadow-xs transition-all cursor-pointer hover:scale-105 active:scale-95 disabled:opacity-50"
+            className="btn btn-primary px-4 py-1.5 rounded-sm text-xs font-semibold flex items-center gap-1.5"
           >
             <Shield className="w-3.5 h-3.5" />
             <span>Trigger Sudo Biometric Auth (~800ms)</span>
