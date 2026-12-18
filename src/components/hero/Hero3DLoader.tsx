@@ -15,12 +15,33 @@ interface NavigatorWithConnection extends Navigator {
   };
 }
 
+class Hero3DErrorBoundary extends React.Component<
+  { children: React.ReactNode },
+  { hasError: boolean }
+> {
+  constructor(props: { children: React.ReactNode }) {
+    super(props);
+    this.state = { hasError: false };
+  }
+
+  static getDerivedStateFromError(): { hasError: boolean } {
+    return { hasError: true };
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return <Hero3DFallback />;
+    }
+    return this.props.children;
+  }
+}
+
 function isWebGLAvailable(): boolean {
   try {
     const canvas = document.createElement("canvas");
     const gl =
-      canvas.getContext("webgl2") ||
-      canvas.getContext("webgl") ||
+      canvas.getContext("webgl2", { failIfMajorPerformanceCaveat: false }) ||
+      canvas.getContext("webgl", { failIfMajorPerformanceCaveat: false }) ||
       canvas.getContext("experimental-webgl");
     return Boolean(gl);
   } catch {
@@ -30,13 +51,11 @@ function isWebGLAvailable(): boolean {
 
 function evaluate3DGate(): boolean {
   if (typeof window === "undefined") return false;
-  const finePointer = window.matchMedia("(pointer: fine)").matches;
-  const wideEnough = window.innerWidth >= 1024;
-  const enoughCores = (navigator.hardwareConcurrency ?? 0) > 4;
+  const smallMobile = window.innerWidth < 640;
   const saveData = Boolean((navigator as NavigatorWithConnection).connection?.saveData);
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  if (!finePointer || !wideEnough || !enoughCores || saveData || reducedMotion) {
+  if (smallMobile || saveData || reducedMotion) {
     return false;
   }
   return isWebGLAvailable();
@@ -46,36 +65,26 @@ export function Hero3DLoader() {
   const [canRender3D, setCanRender3D] = useState(false);
 
   useEffect(() => {
-    let idleId: number | null = null;
-    let timerId: number | null = null;
-
     const update = () => setCanRender3D(evaluate3DGate());
-
-    if (typeof window.requestIdleCallback === "function") {
-      idleId = window.requestIdleCallback(update, { timeout: 1200 });
-    } else {
-      timerId = window.setTimeout(update, 300);
-    }
+    const rafId = window.requestAnimationFrame(update);
 
     const reducedMq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const pointerMq = window.matchMedia("(pointer: fine)");
 
     window.addEventListener("resize", update, { passive: true });
     reducedMq.addEventListener("change", update);
-    pointerMq.addEventListener("change", update);
 
     return () => {
-      if (idleId !== null && typeof window.cancelIdleCallback === "function") {
-        window.cancelIdleCallback(idleId);
-      }
-      if (timerId !== null) {
-        window.clearTimeout(timerId);
-      }
+      window.cancelAnimationFrame(rafId);
       window.removeEventListener("resize", update);
       reducedMq.removeEventListener("change", update);
-      pointerMq.removeEventListener("change", update);
     };
   }, []);
 
-  return canRender3D ? <Hero3D /> : <Hero3DFallback />;
+  return canRender3D ? (
+    <Hero3DErrorBoundary>
+      <Hero3D />
+    </Hero3DErrorBoundary>
+  ) : (
+    <Hero3DFallback />
+  );
 }

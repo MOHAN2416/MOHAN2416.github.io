@@ -151,7 +151,7 @@ export default function Hero3D() {
         dpr={[1, 1.5]}
         frameloop={active ? "always" : "never"}
         camera={{ position: [0, 0, 5.2], fov: 42 }}
-        gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+        gl={{ antialias: true, alpha: true, powerPreference: "default" }}
       >
         <HeroSculpture pointerRef={pointerRef} />
       </Canvas>
