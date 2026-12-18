@@ -307,7 +307,7 @@ ${CANDIDATE_PROFILE.summary}
 
         {/* Footer */}
         <div className="px-6 py-3 bg-elevated/85 border-t border-line/10 flex items-center justify-between text-xs font-mono text-fg-subtle print:hidden">
-          <span>Targeting: Software Engineer, AI Developer, Full-Stack Developer Internships &amp; Roles</span>
+          <span>Targeting: Software Engineer, AI Developer, Data Science Internships &amp; Roles</span>
           <button
             type="button"
             onClick={onClose}
