@@ -30,7 +30,7 @@
     0 8px 20px -12px rgb(0 0 0 / 0.5);
   --glass-blur: 20px;
   --noise-opacity: 0.025;
-  --grid-line: rgba(255, 255, 255, 0.04);
+  --grid-line: rgba(255, 255, 255, 0.055);
   --spot-color: rgba(165, 148, 255, 0.14);
   --spot-opacity: 1;
   --scroll-thumb: rgba(164, 164, 190, 0.25);
@@ -64,7 +64,7 @@
     0 6px 16px -10px rgb(15 15 35 / 0.08);
   --glass-blur: 20px;
   --noise-opacity: 0.02;
-  --grid-line: rgba(15, 15, 35, 0.045);
+  --grid-line: rgba(15, 15, 35, 0.055);
   --spot-color: rgba(81, 64, 214, 0.09);
   --spot-opacity: 1;
   --scroll-thumb: rgba(74, 74, 98, 0.25);
@@ -257,15 +257,46 @@
     background: radial-gradient(circle, rgba(124, 58, 237, 0.11) 0%, rgba(124, 58, 237, 0) 68%);
   }
 
-  .aurora-grid {
+  .aurora-grid-mask {
     position: absolute;
     inset: 0;
+    overflow: hidden;
+    mask-image: radial-gradient(ellipse 85% 70% at 50% 18%, black 22%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 85% 70% at 50% 18%, black 22%, transparent 100%);
+  }
+
+  .aurora-grid {
+    position: absolute;
+    inset: -56px;
     background-size: 56px 56px;
     background-image:
       linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
       linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-    mask-image: radial-gradient(ellipse 80% 65% at 50% 15%, black 20%, transparent 100%);
-    -webkit-mask-image: radial-gradient(ellipse 80% 65% at 50% 15%, black 20%, transparent 100%);
+    will-change: transform;
+  }
+
+  .aurora-grid-beam-x {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      transparent 43%,
+      rgb(var(--accent) / 0.1) 50%,
+      transparent 57%
+    );
+    will-change: transform, opacity;
+  }
+
+  .aurora-grid-beam-y {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      transparent 43%,
+      rgb(var(--cyan) / 0.09) 50%,
+      transparent 57%
+    );
+    will-change: transform, opacity;
   }
 }
 
@@ -282,8 +313,17 @@
     transition-duration: 0.01ms !important;
   }
 
-  .aurora-blob {
+  .aurora-blob,
+  .aurora-grid,
+  .aurora-grid-beam-x,
+  .aurora-grid-beam-y {
     animation: none !important;
+    transform: none !important;
+  }
+
+  .aurora-grid-beam-x,
+  .aurora-grid-beam-y {
+    opacity: 0 !important;
   }
 
   .animate-marquee {
