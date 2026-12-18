@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useRef } from "react";
-import { CANDIDATE_PROFILE, EXPERIENCE_ITEMS, EDUCATION_ITEMS, PROJECTS, SKILL_CATEGORIES } from "@/lib/data";
+import { CANDIDATE_PROFILE, EXPERIENCE_ITEMS, VIRTUAL_EXPERIENCE_ITEMS, EDUCATION_ITEMS, PROJECTS, SKILL_CATEGORIES } from "@/lib/data";
 import { X, Printer, Copy, Check, FileText, Download } from "lucide-react";
 import { withBasePath } from "@/lib/assetPath";
 import { useDialogFocus } from "@/lib/useDialogFocus";
@@ -30,39 +30,49 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
   const handleCopyMarkdown = () => {
     const md = `# ${CANDIDATE_PROFILE.name}
 **${CANDIDATE_PROFILE.headline}**
-Location: ${CANDIDATE_PROFILE.location} | Email: ${CANDIDATE_PROFILE.email} | Phone: ${CANDIDATE_PROFILE.phone} | GitHub: ${CANDIDATE_PROFILE.github}
+Email: ${CANDIDATE_PROFILE.email} | Phone: ${CANDIDATE_PROFILE.phone} | LinkedIn: ${CANDIDATE_PROFILE.linkedin} | GitHub: ${CANDIDATE_PROFILE.github}
 
 ---
 
-## PROFESSIONAL SUMMARY
+## ABOUT
 ${CANDIDATE_PROFILE.summary}
 
 ---
 
 ## EDUCATION
-- **Amrita Vishwa Vidyapeetham, Chennai, India** — B.Tech in Computer Science & Engineering (2024–2028), CGPA: 7.04/10.0
-- **Sri Chaitanya Junior College, Hyderabad, India** — Class XII MPC (2023–2024), Aggregate: 88.7%
+- **Amrita Vishwa Vidyapeetham, Chennai** (2024–2028 | Chennai, India)
+  - B.Tech in Computer Science and Engineering (AI & ML); CGPA: 7.04
+  - Relevant Coursework: Computer Vision, Big Data, Speech Processing, Machine Learning, Deep Learning, Natural Language Processing, Operating Systems, Computer Networks, DBMS, Cloud Computing, Object-Oriented Programming, Data Structures and Algorithms.
+- **Sri Chaitanya Junior College** (2023–2024 | Hyderabad, India)
+  - Class XII (Senior Secondary); Aggregate Score: 88.7%
 
 ---
 
-## PROFESSIONAL EXPERIENCE
-- **AI Intern @ LiveAI** (02/2025 – 04/2025 | Remote)
-  - Fine-tuned open-source LLMs (Llama 3, Mistral) using the Hugging Face ecosystem.
-  - Implemented Parameter-Efficient Fine-Tuning (PEFT) and LoRA adapters on Google Colab/GPU runtimes, reducing VRAM by over 60%.
-  - Built tokenization, dataset formatting, and supervised fine-tuning (SFT) evaluation workflows.
+## EXPERIENCE
+- **LiveAI — Artificial Intelligence Intern** (Feb 2025 – Apr 2025 | Remote)
+  - Ran fine-tuning experiments on open-source LLMs (Llama, Mistral) using Hugging Face (transformers, datasets, trl).
+  - Applied PEFT and LoRA to fit fine-tuning within limited GPU memory.
+  - Built dataset formatting and supervised fine-tuning (SFT) evaluation pipelines on Google Colab to monitor convergence.
 
 ---
 
-## MAJOR HONORS & AWARDS
-- 🏆 **Winner (1st Place among 97 Teams) — FLASH National Hackathon (2024)**: Built PillPal medication adherence and prescription reminder platform.
+## VIRTUAL EXPERIENCE
+- **BCG X Data Science**: Analyzed customer churn using Python, Pandas and NumPy; trained a Random Forest model achieving 50% recall. Applied business problem framing, EDA, feature engineering and model evaluation.
+- **BCG GenAI**: Analyzed 10-K and 10-Q financial documents and developed a GenAI chatbot to extract financial insights.
+- **Tata GenAI Powered Data Analytics**: Performed customer risk profiling and delinquency prediction, developing responsible AI-driven collections recommendations.
 
 ---
 
-## FLAGSHIP PROJECTS
-1. **VIDURA** (https://github.com/MOHAN2416/VIDURA): Safe offline AI coding assistant. 22,423 lines of code, 456/456 tests passing in 6.57s.
-2. **NanoCoder** (https://github.com/MOHAN2416/NanoCoder): 12.29M-parameter AI coding model built from scratch in PyTorch. 21.48 ms/token CPU speed.
-3. **BLINK** (https://github.com/MOHAN2416/BLINK): Fast face login for Linux with photo-spoofing defense. ~800ms login, 78 tests passing.
-4. **VARUNA** (https://github.com/MOHAN2416/VARUNA): Maritime shipping cost predictor and route planner with 10k-scenario risk tests. 177ms pipeline, 273 tests passing.
+## PROJECTS
+1. **NanoCoder — 12.29M-Parameter GPT Transformer From Scratch** (https://github.com/MOHAN2416/NanoCoder): 6-layer, 12.29M-param PyTorch GPT with 4,096-token BPE tokenizer; 21.48 ms/token CPU inference, 60% syntax-valid Bash and 45% Python completions.
+2. **TRACE-LM — Hidden-State Anomaly Detection in Frozen LLMs** (https://github.com/MOHAN2416/TRACE_LM): Extracted 92 features from GPT-2-medium hidden states; trained logistic-regression anomaly detector achieving 0.769 ROC-AUC across 95 responses.
+3. **VIDURA — Local-First Self-Developing AI Assistant** (https://github.com/MOHAN2416/VIDURA): 5-tier model routing, AST-based code indexing, hybrid RAG with 128-dim embeddings (45.44 ms Top-K retrieval), validated across 456 tests.
+
+---
+
+## ACHIEVEMENTS & CERTIFICATIONS
+- **Winner (1st Place among 97 Teams), FLASH National Hackathon**: full-stack medication adherence platform.
+- **Certifications**: LiveAI Fine-tuning Large Language Models (20 h) | LiveAI AI Agents Course (20 h) | Coursera Coding for Everyone: C and C++ Specialization (UC Santa Cruz) | Programming using Java
 `;
     navigator.clipboard.writeText(md);
     setCopied(true);
@@ -156,37 +166,26 @@ ${CANDIDATE_PROFILE.summary}
               >
                 github.com/MOHAN2416
               </a>
+              <span>&bull;</span>
+              <a
+                href={CANDIDATE_PROFILE.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#2563EB] hover:underline font-semibold"
+              >
+                LinkedIn
+              </a>
             </div>
           </div>
 
-          {/* Executive Summary */}
+          {/* About */}
           <div className="space-y-1.5">
             <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-[#1D4ED8]">
-              Executive Profile
+              About
             </h2>
             <p className="text-zinc-700 text-xs sm:text-sm leading-relaxed">
               {CANDIDATE_PROFILE.summary}
             </p>
-          </div>
-
-          {/* Professional Experience */}
-          <div className="space-y-3">
-            <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-[#1D4ED8]">
-              Professional Experience
-            </h2>
-            {EXPERIENCE_ITEMS.map((item, idx) => (
-              <div key={idx} className="space-y-1.5">
-                <div className="flex justify-between items-baseline font-mono text-xs">
-                  <span className="font-bold text-zinc-900 text-sm">{item.role} &mdash; {item.company}</span>
-                  <span className="text-zinc-500">{item.period} | {item.location}</span>
-                </div>
-                <ul className="list-disc list-inside space-y-1 text-zinc-700 text-xs pl-1">
-                  {item.points.map((pt, pIdx) => (
-                    <li key={pIdx} className="leading-relaxed">{pt}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
           </div>
 
           {/* Education */}
@@ -196,9 +195,9 @@ ${CANDIDATE_PROFILE.summary}
             </h2>
             {EDUCATION_ITEMS.map((edu, idx) => (
               <div key={idx} className="space-y-1">
-                <div className="flex justify-between items-baseline font-mono text-xs">
+                <div className="flex justify-between items-baseline font-mono text-xs gap-2">
                   <span className="font-bold text-zinc-900 text-sm">{edu.degree}</span>
-                  <span className="text-emerald-700 font-semibold">{edu.score}</span>
+                  <span className="text-emerald-700 font-semibold shrink-0">{edu.score}</span>
                 </div>
                 <div className="text-xs text-zinc-500 font-mono">
                   {edu.institution} &bull; {edu.period} &bull; {edu.location}
@@ -212,19 +211,61 @@ ${CANDIDATE_PROFILE.summary}
             ))}
           </div>
 
-          {/* Honors & Hackathon */}
-          <div className="space-y-1.5">
+          {/* Professional Experience */}
+          <div className="space-y-3">
             <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-[#1D4ED8]">
-              Honors & National Awards
+              Experience
             </h2>
-            <div className="p-3.5 rounded-lg bg-amber-50/70 border border-amber-200 text-xs text-zinc-800 space-y-1">
+            {EXPERIENCE_ITEMS.map((item, idx) => (
+              <div key={idx} className="space-y-1.5">
+                <div className="flex justify-between items-baseline font-mono text-xs gap-2">
+                  <span className="font-bold text-zinc-900 text-sm">{item.role} &mdash; {item.company}</span>
+                  <span className="text-zinc-500 shrink-0">{item.period} | {item.location}</span>
+                </div>
+                <ul className="list-disc list-inside space-y-1 text-zinc-700 text-xs pl-1">
+                  {item.points.map((pt, pIdx) => (
+                    <li key={pIdx} className="leading-relaxed">{pt}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+
+          {/* Virtual Experience */}
+          <div className="space-y-3">
+            <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-[#1D4ED8]">
+              Virtual Experience
+            </h2>
+            <div className="space-y-3">
+              {VIRTUAL_EXPERIENCE_ITEMS.map((vItem, idx) => (
+                <div key={idx} className="space-y-1">
+                  <div className="font-bold text-zinc-900 text-xs sm:text-sm font-mono">{vItem.title}</div>
+                  <ul className="list-disc list-inside space-y-0.5 text-zinc-700 text-xs pl-1">
+                    {vItem.points.map((pt, pIdx) => (
+                      <li key={pIdx} className="leading-relaxed">{pt}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Achievements & Certifications */}
+          <div className="space-y-2">
+            <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-[#1D4ED8]">
+              Achievements &amp; Certifications
+            </h2>
+            <div className="p-3.5 rounded-lg bg-amber-50/70 border border-amber-200 text-xs text-zinc-800 space-y-1.5">
               <div className="font-bold text-amber-800 font-mono text-sm">
-                🏆 Winner (1st Place out of 97 Teams) — FLASH National Hackathon (2024)
+                Winner (1st Place among 97 Teams), FLASH National Hackathon
               </div>
               <p className="text-zinc-700">
-                Built PillPal, a medicine reminder and automatic prescription reader app in 36 hours, winning 1st place out of 97 university teams across India.
+                Full-stack medication adherence platform (PillPal), winning 1st place overall out of 97 competing teams.
               </p>
             </div>
+            <p className="text-[11px] font-mono text-zinc-600 pt-1">
+              <strong className="text-zinc-900">Certifications:</strong> LiveAI Fine-tuning Large Language Models (20 h) &bull; LiveAI AI Agents Course (20 h) &bull; Coursera Coding for Everyone: C and C++ Specialization (UC Santa Cruz) &bull; Programming using Java
+            </p>
           </div>
 
           {/* Flagship Projects Highlights */}

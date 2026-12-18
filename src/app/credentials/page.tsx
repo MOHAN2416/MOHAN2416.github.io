@@ -11,15 +11,16 @@ import { Tag } from "@/components/ui/Tag";
 import { withBasePath } from "@/lib/assetPath";
 import { useDialogFocus } from "@/lib/useDialogFocus";
 
-const CATEGORIES = ["All (8)", "Systems & C/C++", "AI & ML", "Hackathon & Honors", "Software Engineering"];
+const ALL_LABEL = `All (${CERTIFICATIONS.length})`;
+const CATEGORIES = [ALL_LABEL, "Systems & C/C++", "AI & ML", "Hackathon & Honors", "Software Engineering"];
 
 export default function CredentialsPage() {
-  const [activeCategory, setActiveCategory] = useState("All (8)");
+  const [activeCategory, setActiveCategory] = useState(ALL_LABEL);
   const [selectedCert, setSelectedCert] = useState<Certification | null>(null);
   const [copiedId, setCopiedId] = useState(false);
 
   const filteredCerts = CERTIFICATIONS.filter((cert) => {
-    if (activeCategory === "All (8)") return true;
+    if (activeCategory === ALL_LABEL) return true;
     return cert.category === activeCategory;
   });
 

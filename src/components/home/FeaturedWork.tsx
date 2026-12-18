@@ -49,7 +49,7 @@ export function FeaturedWork() {
         description="Real-world software built with clean architecture, tested reliability, and measured performance."
         actions={
           <Button href="/projects" variant="ghost" size="sm">
-            <span>View All 6 Projects</span>
+            <span>View All {PROJECTS.length} Projects</span>
             <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
           </Button>
         }

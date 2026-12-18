@@ -9,13 +9,14 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { Tag } from "@/components/ui/Tag";
 import { AnimatedNumber } from "@/components/ui/AnimatedNumber";
 
-const CATEGORIES = ["All (6)", "AI Agents & LLMs", "Systems & Security", "Optimization & Full-Stack"];
+const ALL_LABEL = `All (${PROJECTS.length})`;
+const CATEGORIES = [ALL_LABEL, "AI Agents & LLMs", "Systems & Security", "Optimization & Full-Stack"];
 
 export default function ProjectsDirectoryPage() {
-  const [activeCategory, setActiveCategory] = useState("All (6)");
+  const [activeCategory, setActiveCategory] = useState(ALL_LABEL);
 
   const filteredProjects = PROJECTS.filter((p) => {
-    if (activeCategory === "All (6)") return true;
+    if (activeCategory === ALL_LABEL) return true;
     return p.category === activeCategory;
   });
 
@@ -41,7 +42,7 @@ export default function ProjectsDirectoryPage() {
             { label: "Projects" },
           ]}
           title="Featured Projects Showcase"
-          description="Explore all 6 projects with interactive simulations, verified test results, and public open-source repositories on GitHub."
+          description={`Explore all ${PROJECTS.length} projects with verified benchmarks, case studies, and public open-source repositories on GitHub.`}
         />
 
         {/* Glass Segmented Filter */}

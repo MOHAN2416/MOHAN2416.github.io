@@ -2,8 +2,8 @@
 
 import React from "react";
 import Link from "next/link";
-import { EXPERIENCE_ITEMS, EDUCATION_ITEMS } from "@/lib/data";
-import { Briefcase, GraduationCap, Trophy, Calendar, MapPin, CheckCircle2, Award, ArrowRight } from "lucide-react";
+import { EXPERIENCE_ITEMS, VIRTUAL_EXPERIENCE_ITEMS, EDUCATION_ITEMS } from "@/lib/data";
+import { Briefcase, GraduationCap, Trophy, Calendar, MapPin, CheckCircle2, Award, ArrowRight, Layers } from "lucide-react";
 import { GlassCard } from "@/components/ui/GlassCard";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Tag } from "@/components/ui/Tag";
@@ -110,6 +110,50 @@ export default function ExperienceEducationPage() {
                       <Tag key={tech}>{tech}</Tag>
                     ))}
                   </div>
+                </div>
+              </div>
+            </GlassCard>
+          ))}
+        </div>
+      </section>
+
+      {/* Virtual Experience Section */}
+      <section className="space-y-6">
+        <div className="flex items-center gap-3 border-b border-line/10 pb-3">
+          <div className="p-2 rounded-sm bg-accent/15 text-accent border border-accent/25">
+            <Layers className="w-5 h-5" aria-hidden="true" />
+          </div>
+          <h2 className="font-display text-xl sm:text-2xl font-semibold text-fg">
+            Virtual Experience
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          {VIRTUAL_EXPERIENCE_ITEMS.map((item, idx) => (
+            <GlassCard key={item.title} index={idx}>
+              <div className="p-6 sm:p-7 space-y-4 flex flex-col justify-between h-full">
+                <div className="space-y-4">
+                  <div className="pb-3 border-b border-line/10">
+                    <div className="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">
+                      {item.organization} &bull; {item.type}
+                    </div>
+                    <h3 className="font-display text-lg font-semibold text-fg mt-0.5">{item.title}</h3>
+                  </div>
+
+                  <ul className="space-y-2.5 text-xs sm:text-sm text-fg-muted font-sans leading-relaxed">
+                    {item.points.map((pt, pIdx) => (
+                      <li key={pIdx} className="flex items-start gap-2.5">
+                        <CheckCircle2 className="w-4 h-4 text-success shrink-0 mt-0.5" aria-hidden="true" />
+                        <span>{pt}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="pt-3 border-t border-line/10 flex flex-wrap gap-1.5">
+                  {item.techStack.map((tech) => (
+                    <Tag key={tech}>{tech}</Tag>
+                  ))}
                 </div>
               </div>
             </GlassCard>

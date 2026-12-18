@@ -71,7 +71,7 @@ export function CommandPalette({ isOpen, onClose, onOpenResume }: CommandPalette
       id: "nav-projects",
       category: "Navigation",
       title: "All Projects",
-      subtitle: "Browse all 6 projects with case studies and code",
+      subtitle: `Browse all ${PROJECTS.length} projects with case studies and code`,
       icon: <Layers className="w-4 h-4 text-accent" />,
       action: () => router.push("/projects"),
     },

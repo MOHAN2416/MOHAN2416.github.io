@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { CANDIDATE_PROFILE } from "@/lib/data";
+import { CANDIDATE_PROFILE, PROJECTS } from "@/lib/data";
 import { GitBranch, Mail, Phone, MapPin, CheckCircle2, ExternalLink } from "lucide-react";
 
 export function Footer() {
@@ -42,7 +42,7 @@ export function Footer() {
               </li>
               <li>
                 <Link href="/projects" className="hover:text-accent transition-colors">
-                  Projects (6 Systems)
+                  Projects ({PROJECTS.length} Systems)
                 </Link>
               </li>
               <li>
